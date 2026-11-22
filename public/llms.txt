@@ -1,0 +1,50 @@
+# Amino Based
+
+> Amino Based is a domestic United States chemical synthesis supplier providing research peptides, analytical reference standards, and laboratory reagents strictly for in-vitro scientific research and laboratory development.
+
+## Research Use Only (RUO) Notice
+All compounds, lyophilized peptides, and reference materials supplied by Amino Based are manufactured and distributed exclusively for in-vitro laboratory research, chemical characterization, cellular assays, and analytical calibration.
+- Not for human use, clinical trials, medical administration, food, cosmetics, or veterinary applications.
+- Products carry no therapeutic claims and have not been evaluated or approved by the FDA.
+- Handling is restricted to qualified researchers and trained laboratory personnel adhering to standard chemical hygiene protocols.
+
+## Analytical Quality & Verification
+- Analytical Methods: Compound characterization is conducted via reverse-phase High-Performance Liquid Chromatography (RP-HPLC) for purity determination and Electrospray Ionization Mass Spectrometry (ESI-MS) to verify molecular weight against theoretical sequence.
+- Certificates of Analysis (COA): Batch-specific certificate documentation and analytical metrics are accessible online via the public certificate lookup system for batches with published COA records.
+- Format & Storage: Peptides are supplied as vacuum-sealed lyophilized powder in borosilicate glass vials labeled with batch lot numbers. Recommended storage is -20°C protected from light for lyophilized vials, and 2–8°C following reconstitution.
+
+## Core Navigation
+- [Home](https://aminobased.com/): Official Amino Based research portal and compound directory.
+- [Shop Catalog](https://aminobased.com/shop): Complete catalog of research peptides, metabolic compounds, and laboratory supplies.
+- [Peptide Calculator](https://aminobased.com/peptide-calculator): Reconstitution and volumetric concentration calculator for laboratory preparation.
+- [Certificates of Analysis](https://aminobased.com/certificates): Batch-specific analytical COA verification and report repository.
+- [Research Archive](https://aminobased.com/blog): Technical research articles and laboratory-focused educational content.
+- [About Us](https://aminobased.com/about-us): Overview of Amino Based synthesis facilities and quality methodology.
+- [Contact Us](https://aminobased.com/contact-us): Inquiries for technical specifications and laboratory order support.
+- [Frequently Asked Questions](https://aminobased.com/faq): Technical handling, reconstitution, and laboratory storage FAQ.
+
+## Selected Research Compounds
+- [Semaglutide](https://aminobased.com/product/semaglutide): Long-acting GLP-1 receptor agonist research peptide.
+- [Tirzepatide (GLP-1TRZ)](https://aminobased.com/product/glp-1trz): Dual GIP and GLP-1 receptor co-agonist research peptide.
+- [Retatrutide (GLP-3RTA)](https://aminobased.com/product/glp-3rta): Triple GIP, GLP-1, and glucagon receptor agonist research compound.
+- [BPC-157](https://aminobased.com/product/bpc-157): Synthetic pentadecapeptide fragment for cellular cytoprotection research.
+- [TB-500](https://aminobased.com/product/tb-500): Synthetic fragment of Thymosin Beta-4 studied for cell migration pathways.
+- [Tesamorelin](https://aminobased.com/product/tesamorelin): Synthetic analog of growth hormone-releasing hormone (GHRH) for in-vitro research.
+- [MOTS-c](https://aminobased.com/product/mots-c): Mitochondrial-derived peptide studied for AMPK pathway activation.
+- [NAD+](https://aminobased.com/product/nad): Nicotinamide Adenine Dinucleotide coenzyme standard for cellular metabolic assays.
+- [GHK-Cu](https://aminobased.com/product/ghk-cu): Copper-binding tripeptide for dermal fibroblast and tissue-remodeling research.
+- [KPV](https://aminobased.com/product/kpv): C-terminal tripeptide of alpha-MSH studied for anti-inflammatory signaling pathways.
+- [Epitalon](https://aminobased.com/product/epitalon): Synthetic tetrapeptide studied for telomerase activity in cellular models.
+
+## Scientific Research Monographs
+- [Mechanisms of GLP-1 & GIP Dual Receptor Agonism](https://aminobased.com/blog/glp1-gip-dual-agonist-metabolic-mechanisms): Structural biology, second-messenger signal cascades, and class-B GPCR kinetics.
+- [Solid-Phase Peptide Synthesis & Analytical Purity Assurance](https://aminobased.com/blog/spps-peptide-synthesis-quality-assurance): Stepwise assembly, cleavage chemistry, HPLC quantification, and mass spectrometry validation.
+- [Comparative Cellular Pathways of BPC-157 & TB-500](https://aminobased.com/blog/bpc157-tb500-cellular-repair-pathways): In-vitro analysis of angiogenesis, cell motility, and tissue regeneration mechanisms.
+- [Triple Receptor Incretin Mimetic Kinetics in Cellular Bioenergetics](https://aminobased.com/blog/retatrutide-triple-agonist-cellular-bioenergetics): GIP, GLP-1, and glucagon receptor dynamics in metabolic research models.
+
+## Legal & Compliance Policies
+- [Medical Disclaimer](https://aminobased.com/medical-disclaimer): Mandatory Research Use Only (RUO) statement and compliance notice.
+- [Terms & Conditions](https://aminobased.com/terms-and-conditions): Laboratory supply terms, buyer qualification, and use restrictions.
+- [Privacy Policy](https://aminobased.com/privacy-policy): Data governance, analytics sanitization, and researcher privacy standards.
+- [Shipping Policy](https://aminobased.com/shipping-policy): Domestic dispatch, temperature-controlled packaging, and handling protocols.
+- [Refund Policy](https://aminobased.com/refund-policy): Product delivery verification, claims, and replacement policies.
