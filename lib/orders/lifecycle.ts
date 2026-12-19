@@ -3,6 +3,12 @@ import { sql } from "@payloadcms/db-postgres/drizzle";
 import { releaseStock, stockLinesFromOrder } from "./inventory";
 import { releaseCouponUsage } from "./coupons";
 import { trackAffiliateConversion } from "@/lib/affiliate/trackConversion";
+import {
+  cancelOrderInShipstation,
+  pushOrderToShipstation,
+  resendCancelledOrder,
+  setSyncFields,
+} from "@/lib/shipstation/sync";
 
 const dbOf = (payload: Payload) => (payload.db as any).drizzle;
 
@@ -97,10 +103,63 @@ export async function handleOrderLifecycle(args: {
 
   if (previousDoc.paymentStatus !== "captured" && doc.paymentStatus === "captured") {
     await finalizeOrder(payload, doc);
+
+    // The ShipStation push is NOT done here, deliberately.
+    //
+    // afterChange runs inside Payload's transaction. Awaiting a 1-3s HTTP call there holds the
+    // transaction open long enough for the Supabase pooler to cancel the statement, which fails
+    // the whole update: in testing this threw `ProcessInterrupts`, left the order unpaid and
+    // stopped finalizeOrder from completing. Since "Mark as paid" is currently the only way an
+    // order is confirmed, that would have broken every order.
+    //
+    // The push is instead triggered by the callers, after their update has committed — see
+    // `pushOrderToShipstationAfterCommit`. Anything that slips through (an admin editing
+    // paymentStatus directly) is caught by the 30-minute sync job, because the order is already
+    // stamped 'pending'.
   }
 
   const wasReversed = previousDoc.status === "cancelled" || previousDoc.status === "refunded";
   if (!wasReversed && (doc.status === "cancelled" || doc.status === "refunded")) {
     await reverseOrder(payload, doc, doc.status === "refunded" ? "order_refunded" : "order_cancelled");
+    await cancelOrderInShipstation(
+      payload,
+      {
+        id: doc.id,
+        orderNumber: doc.orderNumber,
+        shipstationOrderId: doc.shipstationOrderId,
+        shipstationSyncStatus: doc.shipstationSyncStatus,
+        shippedAt: doc.shippedAt,
+        trackingNumber: doc.trackingNumber,
+      },
+      doc.status === "refunded" ? "order_refunded" : "order_cancelled"
+    );
+  }
+
+  // An operator ticked "Send to ShipStation again". Only the intent is recorded here, for the
+  // same transaction reason as above: the sync job picks it up within 30 minutes, and the admin
+  // save returns immediately instead of waiting on ShipStation.
+  if (doc.shipstationRetry && !previousDoc.shipstationRetry) {
+    await setSyncFields(payload, doc.id, {
+      status: doc.shipstationSyncStatus === "cancelled" ? "cancelled" : "pending",
+      error: null,
+      clearRetry: true,
+    });
+  }
+}
+
+/**
+ * Push an order to ShipStation once its payment update has COMMITTED.
+ *
+ * Call this from the payment paths, never from inside a hook. It swallows everything: a
+ * ShipStation outage must not turn a successful payment into a failed request.
+ */
+export async function pushOrderToShipstationAfterCommit(
+  payload: Payload,
+  orderId: string | number
+): Promise<void> {
+  try {
+    await pushOrderToShipstation(payload, orderId);
+  } catch (err) {
+    console.error(`ShipStation push failed after commit for order ${orderId}:`, err);
   }
 }

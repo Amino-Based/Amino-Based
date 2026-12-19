@@ -280,9 +280,45 @@ export interface Order {
    */
   trackingLink?: string | null;
   /**
-   * Tick and save to email the tracking link to the customer (sent once).
+   * Tick and save to email the tracking link to the customer (sent once). For orders shipped through ShipStation this is unnecessary — the customer is emailed automatically when tracking arrives.
    */
   sendTrackingEmail?: boolean | null;
+  /**
+   * Carrier reported by ShipStation.
+   */
+  carrier?: string | null;
+  /**
+   * Tracking number reported by ShipStation.
+   */
+  trackingNumber?: string | null;
+  /**
+   * When ShipStation reported the shipment.
+   */
+  shippedAt?: string | null;
+  /**
+   * pending = queued for push · synced = in ShipStation · failed = push errored, will retry · manual = needs a human (e.g. international address) · skipped = deliberately not sent · cancelled = cancelled in ShipStation. Empty means the order predates this integration and is never sent.
+   */
+  shipstationSyncStatus?: ('pending' | 'synced' | 'failed' | 'manual' | 'skipped' | 'cancelled') | null;
+  /**
+   * ShipStation's own order id.
+   */
+  shipstationOrderId?: string | null;
+  /**
+   * Why the last push failed.
+   */
+  shipstationSyncError?: string | null;
+  /**
+   * Push attempts so far. Retries stop after 6.
+   */
+  shipstationSyncAttempts?: number | null;
+  /**
+   * When this order last reached ShipStation.
+   */
+  shipstationSyncedAt?: string | null;
+  /**
+   * Send to ShipStation again. Tick and save; the flag clears itself once the push is queued.
+   */
+  shipstationRetry?: boolean | null;
   /**
    * Processing fees charged on this order (snapshot at checkout).
    */
@@ -1609,6 +1645,15 @@ export interface OrdersSelect<T extends boolean = true> {
   shippingMethod?: T;
   trackingLink?: T;
   sendTrackingEmail?: T;
+  carrier?: T;
+  trackingNumber?: T;
+  shippedAt?: T;
+  shipstationSyncStatus?: T;
+  shipstationOrderId?: T;
+  shipstationSyncError?: T;
+  shipstationSyncAttempts?: T;
+  shipstationSyncedAt?: T;
+  shipstationRetry?: T;
   appliedFees?:
     | T
     | {

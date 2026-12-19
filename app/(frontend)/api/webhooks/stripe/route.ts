@@ -4,6 +4,7 @@ import { getPayload } from "payload";
 import config from "@payload-config";
 import { sendTrackedEmail } from "@/lib/email/sendTrackedEmail";
 import { generateStripeDisputeEmail } from "@/lib/email/templates/stripeDispute";
+import { pushOrderToShipstationAfterCommit } from "@/lib/orders/lifecycle";
 import { ADMIN_EMAIL } from "@/lib/email/layout";
 
 export const dynamic = "force-dynamic";
@@ -64,6 +65,13 @@ export async function POST(req: NextRequest) {
           paymentStatus: "captured",
           status: "paid",
         });
+        // After the update has committed, never inside the order hook: a network call there
+        // holds Payload's transaction open and the pooler cancels the statement, which would
+        // fail this webhook and make Stripe retry a payment that actually succeeded.
+        if (paymentIntent.metadata?.orderId) {
+          const payload = await getPayload({ config });
+          await pushOrderToShipstationAfterCommit(payload, paymentIntent.metadata.orderId);
+        }
         break;
       }
       case "payment_intent.payment_failed": {

@@ -13,7 +13,13 @@ async function resolveRecipientEmail(doc: any, payload: Payload): Promise<string
   return user?.email ?? null;
 }
 
-async function sendOrderNotice(doc: any, payload: Payload, notice: OrderEmailNotice, bccAdmin = false) {
+/**
+ * Exported so the ShipStation webhook can send the "shipped" notice directly. It must not go
+ * through handleOrderChangeEmails: that path is driven by the sendTrackingEmail checkbox and
+ * resets the flag afterwards, which would mean a pointless write on an order where the operator
+ * never ticked anything.
+ */
+export async function sendOrderNotice(doc: any, payload: Payload, notice: OrderEmailNotice, bccAdmin = false) {
   const to = await resolveRecipientEmail(doc, payload);
   if (!to) return;
   const { subject, html } = generateOrderEmail(doc, notice, to);

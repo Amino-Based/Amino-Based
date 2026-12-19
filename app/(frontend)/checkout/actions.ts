@@ -7,6 +7,7 @@ import { FREE_SHIPPING_THRESHOLD, DEFAULT_COUNTRY } from "@/lib/shipping/constan
 import { getNextOrderNumber } from "@/lib/orders/counter";
 import { findProductByAnyId } from "@/lib/orders/findProduct";
 import { reserveStock, releaseStock, type StockLine } from "@/lib/orders/inventory";
+import { pushOrderToShipstationAfterCommit } from "@/lib/orders/lifecycle";
 import { reserveCouponUsage, releaseCouponUsage } from "@/lib/orders/coupons";
 import { getEffectivePrice } from "@/lib/types/shop";
 import { cookies } from "next/headers";
@@ -465,6 +466,11 @@ async function createPayloadOrderImpl(
       status: "pending",
       paymentStatus: "unpaid",
       fulfillmentStatus: "unfulfilled",
+      // Marks this order as belonging to the ShipStation era. Orders placed before the
+      // integration existed have this column NULL, and the sync job only ever looks at rows
+      // that are 'pending' or 'failed' — so no historical order can be swept into the shared
+      // ShipStation account. Nothing is pushed until payment is actually captured.
+      shipstationSyncStatus: "pending",
       subtotal,
       discountTotal,
       shippingTotal,
@@ -603,6 +609,9 @@ export async function syncPaymentStatus(
       data: { paymentStatus: "captured", status: "paid" } as any,
       overrideAccess: true,
     });
+    // After the commit, not inside the order hook — a network call there holds the transaction
+    // open and the pooler cancels it, which would fail this call for an already-paid customer.
+    await pushOrderToShipstationAfterCommit(payload, id);
   }
   return { success: true, status: paymentIntent.status };
 }

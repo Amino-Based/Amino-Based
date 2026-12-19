@@ -1,6 +1,6 @@
 import type { CollectionConfig, Field } from 'payload'
 import { handleOrderChangeEmails } from '../lib/email/orderNotifications'
-import { handleOrderLifecycle } from '../lib/orders/lifecycle'
+import { handleOrderLifecycle, pushOrderToShipstationAfterCommit } from '../lib/orders/lifecycle'
 import { assertValidTransition, syncStatusFields } from '../lib/orders/state'
 
 const addressFields: Field[] = [
@@ -73,6 +73,9 @@ export const Orders: CollectionConfig = {
             data: { paymentStatus: 'captured', status: 'paid' } as any,
             overrideAccess: true,
           })
+          // Only once that update has committed: pushing from inside the hook holds the
+          // transaction open across a network call and the pooler cancels the statement.
+          await pushOrderToShipstationAfterCommit(req.payload, id)
           return Response.json({ success: true })
         } catch (err) {
           return Response.json(
@@ -274,7 +277,87 @@ export const Orders: CollectionConfig = {
         {
           name: 'sendTrackingEmail',
           type: 'checkbox',
-          admin: { description: 'Tick and save to email the tracking link to the customer (sent once).' },
+          admin: {
+            description:
+              'Tick and save to email the tracking link to the customer (sent once). For orders shipped through ShipStation this is unnecessary — the customer is emailed automatically when tracking arrives.',
+          },
+        },
+        // ── Written by ShipStation, not by hand ────────────────────────────────────────────
+        // Every field below is set by the webhook or the sync job. They are read-only in the
+        // admin AND carry `access.update: () => false`: the admin form re-submits every field
+        // it rendered, so an operator with a stale page open would otherwise silently overwrite
+        // whatever ShipStation had written in the meantime. `shipstationRetry` is the single
+        // deliberate exception — it is the operator's way back in.
+        {
+          name: 'carrier',
+          type: 'text',
+          access: { update: () => false },
+          admin: { readOnly: true, description: 'Carrier reported by ShipStation.' },
+        },
+        {
+          name: 'trackingNumber',
+          type: 'text',
+          access: { update: () => false },
+          admin: { readOnly: true, description: 'Tracking number reported by ShipStation.' },
+        },
+        {
+          name: 'shippedAt',
+          type: 'date',
+          access: { update: () => false },
+          admin: { readOnly: true, description: 'When ShipStation reported the shipment.' },
+        },
+      ],
+    },
+    {
+      type: 'collapsible',
+      label: 'ShipStation',
+      admin: { initCollapsed: true },
+      fields: [
+        {
+          name: 'shipstationSyncStatus',
+          type: 'select',
+          options: statusOptions(['pending', 'synced', 'failed', 'manual', 'skipped', 'cancelled']),
+          access: { update: () => false },
+          admin: {
+            readOnly: true,
+            description:
+              'pending = queued for push · synced = in ShipStation · failed = push errored, will retry · manual = needs a human (e.g. international address) · skipped = deliberately not sent · cancelled = cancelled in ShipStation. Empty means the order predates this integration and is never sent.',
+          },
+        },
+        {
+          name: 'shipstationOrderId',
+          type: 'text',
+          access: { update: () => false },
+          admin: { readOnly: true, description: "ShipStation's own order id." },
+        },
+        {
+          name: 'shipstationSyncError',
+          type: 'textarea',
+          access: { update: () => false },
+          admin: { readOnly: true, description: 'Why the last push failed.' },
+        },
+        {
+          name: 'shipstationSyncAttempts',
+          type: 'number',
+          defaultValue: 0,
+          access: { update: () => false },
+          admin: { readOnly: true, description: 'Push attempts so far. Retries stop after 6.' },
+        },
+        {
+          name: 'shipstationSyncedAt',
+          type: 'date',
+          access: { update: () => false },
+          admin: { readOnly: true, description: 'When this order last reached ShipStation.' },
+        },
+        {
+          // Writable on purpose: the one lever an operator has over the fields above.
+          name: 'shipstationRetry',
+          type: 'checkbox',
+          defaultValue: false,
+          admin: {
+            description:
+              'Send to ShipStation again. Tick and save; the flag clears itself once the push is queued.',
+          },
         },
       ],
     },
