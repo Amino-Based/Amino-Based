@@ -187,7 +187,15 @@ function DesktopFeaturedCard({
           />
         </div>
 
-        {/* Bottom Info & Price Row */}
+        {/* Bottom Info & Price Row.
+
+            This row deliberately shows the price ONCE. The card originally had
+            two price slots — `priceRange` on the left and a separate `priceTag`
+            on the right — which only differ for the hardcoded
+            DEFAULT_FEATURED_PRODUCTS fallbacks ("$59.99 – $159.99" vs
+            "$59.99"). Real products coming from Payload carry a single price,
+            so the mapping below assigns the same string to both fields and the
+            card rendered the identical figure twice. */}
         <div className="p-4 sm:p-5 flex items-end justify-between gap-3 bg-white">
           <div>
             <h3 className="text-sm sm:text-base font-bold text-[#071739] group-hover:text-[#031B4E] transition-colors tracking-tight leading-snug line-clamp-1">
@@ -196,12 +204,6 @@ function DesktopFeaturedCard({
             <p className="text-xs sm:text-[13px] font-semibold text-[#1C427B] mt-1.5">
               {item.priceRange}
             </p>
-          </div>
-
-          <div className="text-right shrink-0">
-            <span className="text-xs sm:text-[13px] font-semibold text-[#1C427B]">
-              {item.priceTag}
-            </span>
           </div>
         </div>
       </Link>
