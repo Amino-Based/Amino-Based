@@ -1,0 +1,97 @@
+# Scheduled jobs for the live site.
+#
+# Why this file exists: vercel.json declares a cron, but this project is deployed on Railway,
+# where Vercel Cron does not exist — so that schedule has never fired. Railway's own cron
+# restarts a service on a schedule, which suits a worker that runs and exits, not an HTTP
+# endpoint on a long-running Next.js app. GitHub Actions calls the endpoint directly and keeps
+# the schedule in version control.
+#
+# Required repository secrets (Settings -> Secrets and variables -> Actions):
+#   CRON_SECRET  must match the CRON_SECRET set in Railway, or every call returns 401.
+#
+# Caveats worth knowing:
+#   - GitHub may delay scheduled runs, sometimes by 15 minutes or more under load. Every job
+#     here is idempotent, so a late or repeated run is harmless.
+#   - GitHub disables scheduled workflows after 60 days with no repository activity.
+#   - workflow_dispatch below lets you run any job by hand from the Actions tab.
+
+name: Scheduled jobs
+
+on:
+  schedule:
+    # Affiliate commissions: approve those whose hold period has ended. 06:00 UTC daily,
+    # matching the intent of the (non-functional) vercel.json entry.
+    - cron: "0 6 * * *"
+    # ShipStation reconciliation: retry pushes that never landed and pick up shipments the
+    # webhook missed. Every 30 minutes.
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+# Never run two of these at once: the endpoints claim rows atomically, but overlapping runs
+# would only produce noise in the logs.
+concurrency:
+  group: scheduled-jobs
+  cancel-in-progress: false
+
+jobs:
+  process-commissions:
+    name: Process affiliate commissions
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # Daily only. Without this guard the 30-minute ShipStation schedule would fire this too,
+    # since every `schedule` entry triggers every job in the workflow.
+    if: github.event.schedule == '0 6 * * *' || github.event_name == 'workflow_dispatch'
+    steps:
+      - name: Call /api/cron/process-commissions
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "${CRON_SECRET}" ]; then
+            echo "::error::CRON_SECRET repository secret is not set — the endpoint would return 401."
+            exit 1
+          fi
+
+          # --fail-with-body: non-2xx exits non-zero AND still prints the body, so a failure
+          # shows up as a failed run (and a GitHub notification) instead of passing silently.
+          http_code=$(curl --silent --show-error --fail-with-body \
+            --max-time 120 \
+            --retry 2 --retry-delay 10 --retry-connrefused \
+            --write-out '%{http_code}' \
+            --output /tmp/cron-response.json \
+            --header "Authorization: Bearer ${CRON_SECRET}" \
+            "https://aminobased.com/api/cron/process-commissions")
+
+          echo "HTTP ${http_code}"
+          cat /tmp/cron-response.json
+          echo
+
+  shipstation-sync:
+    name: ShipStation sync
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: github.event.schedule == '*/30 * * * *' || github.event_name == 'workflow_dispatch'
+    steps:
+      - name: Call /api/cron/shipstation-sync
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "${CRON_SECRET}" ]; then
+            echo "::error::CRON_SECRET repository secret is not set — the endpoint would return 401."
+            exit 1
+          fi
+
+          http_code=$(curl --silent --show-error --fail-with-body \
+            --max-time 120 \
+            --retry 2 --retry-delay 10 --retry-connrefused \
+            --write-out '%{http_code}' \
+            --output /tmp/shipstation-response.json \
+            --header "Authorization: Bearer ${CRON_SECRET}" \
+            "https://aminobased.com/api/cron/shipstation-sync")
+
+          echo "HTTP ${http_code}"
+          cat /tmp/shipstation-response.json
+          echo
