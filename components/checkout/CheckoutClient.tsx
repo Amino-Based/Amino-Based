@@ -23,7 +23,7 @@ import {
   type PaymentMethodOption,
   type ProcessingFeeOption,
   type ShippingMethodOption,
-} from "@/app/checkout/actions";
+} from "@/app/(frontend)/checkout/actions";
 import { safeProductImageUrl } from "@/lib/products/productImage";
 import StripeCheckoutForm from "@/components/checkout/StripeCheckoutForm";
 import Footer from "@/components/Footer";

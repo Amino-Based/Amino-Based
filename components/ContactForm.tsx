@@ -2,7 +2,7 @@
 
 import React, { useActionState } from "react";
 import { AlertCircle, CheckCircle2, Loader2, ChevronRight } from "lucide-react";
-import { submitContactMessage, type ContactFormState } from "@/app/contact-us/actions";
+import { submitContactMessage, type ContactFormState } from "@/app/(frontend)/contact-us/actions";
 
 const initialState: ContactFormState = { success: false };
 

@@ -4,7 +4,7 @@ import React, { useActionState, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { CheckCircle2, Lock, Upload, ShieldCheck, ArrowRight, Check } from "lucide-react";
-import { submitMilitaryDiscountRequest, type MilitaryDiscountFormState } from "@/app/military-discount/actions";
+import { submitMilitaryDiscountRequest, type MilitaryDiscountFormState } from "@/app/(frontend)/military-discount/actions";
 import { compressImage } from "@/lib/client/compressImage";
 
 const BRANCHES = ["Army", "Navy", "Air Force", "Marines", "Coast Guard", "Space Force", "Other"];

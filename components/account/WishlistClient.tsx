@@ -3,7 +3,7 @@
 import React, { useState, useTransition } from "react";
 import Link from "next/link";
 import { Heart, X, ShoppingBag, ArrowRight } from "lucide-react";
-import { removeWishlistItem } from "@/app/account/wishlist/actions";
+import { removeWishlistItem } from "@/app/(frontend)/account/wishlist/actions";
 
 export interface WishlistItemData {
   variantSku: string;

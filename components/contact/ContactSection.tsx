@@ -2,7 +2,7 @@
 
 import React, { useActionState, useEffect, useState } from "react";
 import { motion, type Variants } from "framer-motion";
-import { submitContactMessage, type ContactFormState } from "@/app/contact-us/actions";
+import { submitContactMessage, type ContactFormState } from "@/app/(frontend)/contact-us/actions";
 
 interface ContactSectionProps {
   id?: string;

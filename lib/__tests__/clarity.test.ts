@@ -389,12 +389,12 @@ test("every sensitive route carries the mask in its server-rendered markup", () 
   const wrappers: { label: string; file: string[]; mustAlsoContain: RegExp }[] = [
     {
       label: "/checkout layout",
-      file: ["app", "checkout", "layout.tsx"],
+      file: ["app", "(frontend)", "checkout", "layout.tsx"],
       mustAlsoContain: /\{children\}/,
     },
     {
       label: "auth layout (/login, /register, /forgot-password, /reset-password/[token])",
-      file: ["app", "(auth)", "layout.tsx"],
+      file: ["app", "(frontend)", "(auth)", "layout.tsx"],
       mustAlsoContain: /\{children\}/,
     },
     {
@@ -402,24 +402,24 @@ test("every sensitive route carries the mask in its server-rendered markup", () 
       // JSX-specific markers throughout: a bare component name would also match
       // the import statement at the top of the file, which of course precedes
       // the mask, making the enclosure check below meaningless.
-      file: ["app", "account", "layout.tsx"],
+      file: ["app", "(frontend)", "account", "layout.tsx"],
       mustAlsoContain: /<AccountSidebar/,
     },
     {
       label: "/affiliates/dashboard layout",
-      file: ["app", "affiliates", "dashboard", "layout.tsx"],
+      file: ["app", "(frontend)", "affiliates", "dashboard", "layout.tsx"],
       mustAlsoContain: /\{children\}/,
     },
     {
       label: "/order-confirmation/[id] page",
-      file: ["app", "order-confirmation", "[id]", "page.tsx"],
+      file: ["app", "(frontend)", "order-confirmation", "[id]", "page.tsx"],
       // The rendered address, not the `const shippingAddress = ...` binding
       // further up the file.
       mustAlsoContain: /\{shippingAddress\.line1\}/,
     },
     {
       label: "/military-discount page",
-      file: ["app", "military-discount", "page.tsx"],
+      file: ["app", "(frontend)", "military-discount", "page.tsx"],
       mustAlsoContain: /<MilitaryDiscountSection/,
     },
   ];
@@ -446,8 +446,8 @@ test("the two fragment-only layouts mask without changing layout", () => {
   // `contents` (display: contents) keeps it out of layout entirely; a plain
   // <div> there would introduce a new block box and could break the page.
   for (const file of [
-    ["app", "checkout", "layout.tsx"],
-    ["app", "(auth)", "layout.tsx"],
+    ["app", "(frontend)", "checkout", "layout.tsx"],
+    ["app", "(frontend)", "(auth)", "layout.tsx"],
   ]) {
     const src = sourceOf(...file);
     assert.match(
@@ -461,9 +461,9 @@ test("the two fragment-only layouts mask without changing layout", () => {
 test("masking was not applied globally to the whole site", () => {
   // A site-wide mask would make Clarity useless and is not the fix.
   for (const file of [
-    ["app", "layout.tsx"],
-    ["app", "page.tsx"],
-    ["app", "shop", "page.tsx"],
+    ["app", "(frontend)", "layout.tsx"],
+    ["app", "(frontend)", "page.tsx"],
+    ["app", "(frontend)", "shop", "page.tsx"],
   ]) {
     const src = sourceOf(...file);
     assert.ok(
@@ -475,12 +475,12 @@ test("masking was not applied globally to the whole site", () => {
 
 test("no element unmasks a subtree inside a masked route", () => {
   for (const file of [
-    ["app", "checkout", "layout.tsx"],
-    ["app", "(auth)", "layout.tsx"],
-    ["app", "account", "layout.tsx"],
-    ["app", "affiliates", "dashboard", "layout.tsx"],
-    ["app", "order-confirmation", "[id]", "page.tsx"],
-    ["app", "military-discount", "page.tsx"],
+    ["app", "(frontend)", "checkout", "layout.tsx"],
+    ["app", "(frontend)", "(auth)", "layout.tsx"],
+    ["app", "(frontend)", "account", "layout.tsx"],
+    ["app", "(frontend)", "affiliates", "dashboard", "layout.tsx"],
+    ["app", "(frontend)", "order-confirmation", "[id]", "page.tsx"],
+    ["app", "(frontend)", "military-discount", "page.tsx"],
   ]) {
     assert.ok(
       !sourceOf(...file).includes("data-clarity-unmask"),
@@ -490,7 +490,7 @@ test("no element unmasks a subtree inside a masked route", () => {
 });
 
 test("the privacy policy discloses both analytics providers", () => {
-  const src = sourceOf("app", "privacy-policy", "page.tsx");
+  const src = sourceOf("app", "(frontend)", "privacy-policy", "page.tsx");
   assert.match(src, /Microsoft Clarity/, "Clarity must be named");
   assert.match(src, /session recording/i, "session recording must be described");
   assert.match(src, /heatmap/i, "heatmaps must be described");

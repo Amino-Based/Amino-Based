@@ -4,7 +4,7 @@ import { useState, useTransition } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Star, CheckCircle2 } from "lucide-react";
-import { submitReview } from "@/app/product/[slug]/reviewActions";
+import { submitReview } from "@/app/(frontend)/product/[slug]/reviewActions";
 
 type Props = {
   familyProductIds: Array<number | string>;

@@ -215,7 +215,7 @@ test("the Stripe return_url is clean, preserving the 3DS flow without a token", 
 });
 
 test("the checkout action sets the cookie and no longer returns the token", async () => {
-  const src = await read("app/checkout/actions.ts");
+  const src = await read("app/(frontend)/checkout/actions.ts");
   assert.match(src, /\(await cookies\(\)\)\.set\(cookieName, signOrderAccessToken\(order\.id\), cookieOptions\)/);
   assert.ok(
     !/accessToken: signOrderAccessToken/.test(src),
@@ -229,7 +229,7 @@ test("the checkout action sets the cookie and no longer returns the token", asyn
 // ---------------------------------------------------------------------------
 
 const { NextRequest } = await import("next/server");
-const { GET } = await import("../../app/order-confirmation/[id]/access/route");
+const { GET } = await import("../../app/(frontend)/order-confirmation/[id]/access/route");
 
 const callExchange = async (url: string, id: string) =>
   GET(new NextRequest(new URL(url)) as never, { params: Promise.resolve({ id }) });
@@ -455,7 +455,7 @@ test("the exchange cannot be steered to another host", async () => {
 // ---------------------------------------------------------------------------
 
 test("a valid legacy token is redirected through the exchange route", async () => {
-  const src = await read("app/order-confirmation/[id]/page.tsx");
+  const src = await read("app/(frontend)/order-confirmation/[id]/page.tsx");
   assert.match(
     src,
     /redirect\(`\$\{safePath\}\/access\?t=\$\{encodeURIComponent\(accessToken\)\}&fb=1`\)/,
@@ -471,14 +471,14 @@ test("a valid legacy token is redirected through the exchange route", async () =
 });
 
 test("nc=1 stops the self-heal looping for a cookie-blocked browser", async () => {
-  const src = await read("app/order-confirmation/[id]/page.tsx");
+  const src = await read("app/(frontend)/order-confirmation/[id]/page.tsx");
   assert.match(src, /nc !== "1"/, "the exchange is not retried once it has run");
   // And the token is still honoured on that pass, which is the whole fallback.
   assert.match(src, /const hasCapability = cookieGrants \|\| queryGrants/);
 });
 
 test("the redirect destination is built from the order's own id, never from input", async () => {
-  const src = await read("app/order-confirmation/[id]/page.tsx");
+  const src = await read("app/(frontend)/order-confirmation/[id]/page.tsx");
   assert.match(src, /const safePath = orderAccessCookiePath\(order\.id\)/);
   assert.match(src, /if \(safePath !== null && accessToken\)/, "null id redirects nowhere");
   assert.ok(
@@ -488,7 +488,7 @@ test("the redirect destination is built from the order's own id, never from inpu
 });
 
 test("a cookie makes the page drop a redundant URL token", async () => {
-  const src = await read("app/order-confirmation/[id]/page.tsx");
+  const src = await read("app/(frontend)/order-confirmation/[id]/page.tsx");
   assert.match(src, /if \(cookieGrants\) \{[\s\S]*?redirect\(safePath\)/, "strips ?t= to clean URL");
 });
 
@@ -499,7 +499,7 @@ test("a cookie makes the page drop a redundant URL token", async () => {
 /** The body of the try block that guards the cookie write. */
 const cookieTryBlock = async () => {
   // Normalised: the file is checked out with CRLF line endings on Windows.
-  const src = (await read("app/checkout/actions.ts")).replace(/\r\n/g, "\n");
+  const src = (await read("app/(frontend)/checkout/actions.ts")).replace(/\r\n/g, "\n");
   const start = src.indexOf("  try {\n    if (cookieName && cookieOptions)");
   assert.notEqual(start, -1, "the guarded cookie write must exist");
   const end = src.indexOf("  } catch (err) {", start);
@@ -557,7 +557,7 @@ test("the cookie-failure log records no token or cookie value", async () => {
 });
 
 test("the receipt page accepts the cookie AND the legacy query token", async () => {
-  const src = await read("app/order-confirmation/[id]/page.tsx");
+  const src = await read("app/(frontend)/order-confirmation/[id]/page.tsx");
   assert.match(src, /tokenGrantsOrderAccess\(cookieToken, order\.id\)/, "cookie accepted");
   assert.match(src, /tokenGrantsOrderAccess\(accessToken, order\.id\)/, "legacy ?t= still accepted");
   // Owner / guest-email / admin authorisation must survive untouched.
@@ -573,7 +573,7 @@ test("new email links point at the exchange route, carrying the 30-day token", a
 });
 
 test("the exchange route is read-only and never redirects to a supplied URL", async () => {
-  const src = await read("app/order-confirmation/[id]/access/route.ts");
+  const src = await read("app/(frontend)/order-confirmation/[id]/access/route.ts");
   assert.match(src, /export async function GET/, "GET only — no mutating verb");
   for (const verb of ["export async function POST", "export async function PUT", "export async function DELETE"]) {
     assert.ok(!src.includes(verb), `${verb} must not exist on a read-only capability`);
@@ -592,9 +592,9 @@ test("the exchange route is read-only and never redirects to a supplied URL", as
 
 test("no token value is logged anywhere in the new code", async () => {
   for (const f of [
-    "app/order-confirmation/[id]/access/route.ts",
+    "app/(frontend)/order-confirmation/[id]/access/route.ts",
     "lib/orders/orderAccessCookie.ts",
-    "app/checkout/actions.ts",
+    "app/(frontend)/checkout/actions.ts",
   ]) {
     const src = await read(f);
     assert.ok(!/console\.(log|warn|error)\([^)]*token/i.test(src), `${f} must not log a token`);

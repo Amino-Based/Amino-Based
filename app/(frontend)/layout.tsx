@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Syncopate, Michroma, Open_Sans, Cormorant_Garamond } from "next/font/google";
-import "./globals.css";
+import "../globals.css";
 import CartDrawer from "@/components/cart/CartDrawer";
 import SessionProvider from "@/components/providers/SessionProvider";
 import AgeGate from "@/components/AgeGate";

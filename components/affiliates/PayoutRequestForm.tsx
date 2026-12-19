@@ -2,7 +2,7 @@
 
 import React, { useActionState } from "react";
 import { AlertCircle, CheckCircle2, Loader2, ArrowRight } from "lucide-react";
-import { submitPayoutRequest, type PayoutFormState } from "@/app/affiliates/dashboard/payouts/actions";
+import { submitPayoutRequest, type PayoutFormState } from "@/app/(frontend)/affiliates/dashboard/payouts/actions";
 
 const initialState: PayoutFormState = { success: false };
 

@@ -7,7 +7,7 @@ import {
   addAddress,
   updateAddress,
   deleteAddress,
-} from "@/app/account/addresses/actions";
+} from "@/app/(frontend)/account/addresses/actions";
 
 export interface AddressItem {
   id: string;

@@ -9,7 +9,7 @@ import {
   createPaymentIntent,
   syncPaymentStatus,
   type CreateOrderInput,
-} from "@/app/checkout/actions";
+} from "@/app/(frontend)/checkout/actions";
 
 type StripeCheckoutFormProps = {
   amount: number;

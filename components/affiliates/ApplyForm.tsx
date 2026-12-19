@@ -2,7 +2,7 @@
 
 import React, { useActionState } from "react";
 import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
-import { submitAffiliateApplication, type ApplyFormState } from "@/app/affiliates/actions";
+import { submitAffiliateApplication, type ApplyFormState } from "@/app/(frontend)/affiliates/actions";
 
 const initialState: ApplyFormState = { success: false };
 

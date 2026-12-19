@@ -2,7 +2,7 @@
 
 import React, { useState, useTransition } from "react";
 import { Save, Lock, CheckCircle2, AlertCircle } from "lucide-react";
-import { updateProfile, updatePassword } from "@/app/account/settings/actions";
+import { updateProfile, updatePassword } from "@/app/(frontend)/account/settings/actions";
 
 interface SettingsUser {
   firstName: string;

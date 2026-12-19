@@ -25,6 +25,12 @@ const nextConfig = {
     // Server Actions reject bodies over 1MB by default, which blocked the military-discount ID photo
     // upload. 4mb stays under Vercel's ~4.5 MB request limit.
     serverActions: { bodySizeLimit: '4mb' },
+    // The storefront and the Payload admin each have their own root layout
+    // (`app/(frontend)` and `app/(payload)`), so Next has no single layout to
+    // build a site-wide 404 from and would serve its bare built-in page for an
+    // unmatched URL. This enables `app/global-not-found.tsx`, which keeps the
+    // branded 404. Route-level `notFound()` is unaffected.
+    globalNotFound: true,
   },
   async redirects() {
     return [
