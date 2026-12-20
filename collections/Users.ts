@@ -189,11 +189,11 @@ export const Users: CollectionConfig = {
     },
     {
       name: 'hbPoints',
-      label: 'PB Points',
+      label: 'AB Points',
       type: 'number',
       defaultValue: 0,
       admin: {
-        description: 'PB Points ($1 per point). Can be used by users at checkout.',
+        description: 'AB Points ($1 per point). Can be used by users at checkout.',
       },
       // Only server-side code (checkout, refund hooks) using overrideAccess may change this —
       // never a customer's own PATCH request, or they could mint free store credit for themselves.

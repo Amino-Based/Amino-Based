@@ -181,7 +181,7 @@ export const Orders: CollectionConfig = {
       fields: [
         { name: 'subtotal', type: 'number' },
         { name: 'discountTotal', type: 'number' },
-        { name: 'redeemedPoints', type: 'number', defaultValue: 0, admin: { description: 'PB Points used ($1/point)' } },
+        { name: 'redeemedPoints', type: 'number', defaultValue: 0, admin: { description: 'AB Points used ($1/point)' } },
         { name: 'shippingTotal', type: 'number', defaultValue: 0 },
         { name: 'taxTotal', type: 'number', required: true, defaultValue: 0 },
         { name: 'feeTotal', type: 'number', required: true, defaultValue: 0 },
