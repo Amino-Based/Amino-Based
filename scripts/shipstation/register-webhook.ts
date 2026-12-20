@@ -69,33 +69,52 @@ async function main() {
   const existing = await listWebhooks();
   if (!existing.ok) fail(`Could not list existing webhooks: ${existing.error}`);
 
-  const hooks = existing.data?.webhooks ?? [];
+  /**
+   * Field names as ShipStation V1 actually returns them, confirmed against a live response:
+   *   { WebHookID, StoreID, HookType, Url, Name, Active, ... }
+   *
+   * An earlier version read `Event`, which does not exist. It printed "?" for every hook and,
+   * worse, made the "already registered?" check below always false — so a second --apply would
+   * have created a duplicate webhook instead of stopping. Both fields are read defensively in
+   * case the casing differs by account.
+   */
+  type ShipstationWebhook = {
+    WebHookID?: number;
+    StoreID?: number | null;
+    HookType?: string;
+    Url?: string;
+    url?: string;
+    Active?: boolean;
+  };
+
+  const hooks = (existing.data?.webhooks ?? []) as ShipstationWebhook[];
+  const urlOf = (hook: ShipstationWebhook) => String(hook.Url ?? hook.url ?? "");
+  const hostOf = (hook: ShipstationWebhook) => {
+    try {
+      return new URL(urlOf(hook)).host;
+    } catch {
+      return "(unparseable)";
+    }
+  };
+
   console.log(`  ${hooks.length} webhook(s) already on this account:`);
   for (const hook of hooks) {
-    const url = String((hook as { Url?: string; url?: string }).Url ?? (hook as { url?: string }).url ?? "");
-    let host = "(unparseable)";
-    try {
-      host = new URL(url).host;
-    } catch {
-      /* leave as-is */
-    }
-    const mine = host === parsed.host;
+    const mine = hostOf(hook) === parsed.host;
     console.log(
-      `   - ${String((hook as { Event?: string }).Event ?? "?").padEnd(12)} ${host}${mine ? "   <- this site" : ""}`
+      `   - ${String(hook.HookType ?? "?").padEnd(12)} ${hostOf(hook).padEnd(46)}` +
+        ` store=${hook.StoreID ?? "-"} active=${hook.Active ?? "?"}${mine ? "   <- this site" : ""}`
     );
   }
 
-  const alreadyOurs = hooks.some((hook) => {
-    const url = String((hook as { Url?: string; url?: string }).Url ?? (hook as { url?: string }).url ?? "");
-    try {
-      return new URL(url).host === parsed.host && String((hook as { Event?: string }).Event ?? "") === EVENT;
-    } catch {
-      return false;
-    }
-  });
+  const alreadyOurs = hooks.find(
+    (hook) => hostOf(hook) === parsed.host && String(hook.HookType ?? "") === EVENT
+  );
 
   if (alreadyOurs) {
-    console.log(`\n  A ${EVENT} webhook already points at ${parsed.host}. Nothing to do.`);
+    console.log(
+      `\n  A ${EVENT} webhook already points at ${parsed.host} (WebHookID ${alreadyOurs.WebHookID}).`
+    );
+    console.log("  Nothing to do — re-running would otherwise create a duplicate.");
     console.log("  If the token has changed, delete the old one in the ShipStation UI first.\n");
     return;
   }
