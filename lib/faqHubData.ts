@@ -91,7 +91,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
   {
     "id": "shipping-and-delivery",
     "title": "Shipping and delivery",
-    "intro": "Orders leave the facility within one to three business days of payment confirmation, in plain unmarked packaging, with tracking following by email. Temperature-sensitive material travels insulated with coolant. This section covers dispatch timing, tracking, packaging and what to do when a delivery goes wrong. Several shipping details are set at checkout instead of published, and those are flagged where they arise.",
+    "intro": "Orders leave the facility within 24 hours of payment confirmation, in plain unmarked packaging, with tracking following by email. Temperature-sensitive material travels insulated with coolant. This section covers dispatch timing, tracking, packaging and what to do when a delivery goes wrong. Several shipping details are set at checkout instead of published, and those are flagged where they arise.",
     "asset": {
       "id": "how-an-order-moves",
       "title": "How an order moves",
@@ -103,7 +103,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
         },
         {
           "label": "Stage 2. Processing and dispatch.",
-          "body": "One to three business days for catalogue products. Custom synthesis takes longer, and that timing is communicated when the order is placed."
+          "body": "Within 24 hours for catalogue products. Custom synthesis takes longer, and that timing is communicated when the order is placed."
         },
         {
           "label": "Stage 3. Packaging.",
@@ -137,12 +137,12 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
         "id": "how-long-does-shipping-take",
         "question": "How long does shipping take?",
         "paragraphs": [
-          "Orders are typically processed and dispatched within one to three business days of payment confirmation. Delivery time after that depends on the service you select. Standard and expedited options appear at checkout, with estimated delivery times shown by destination before you complete the order. Custom synthesis needs longer, quoted per project. Shipping is free on orders over $300.",
+          "Orders are typically processed and dispatched within 24 hours of payment confirmation. Delivery time after that depends on the service you select. Standard and expedited options appear at checkout, with estimated delivery times shown by destination before you complete the order. Custom synthesis needs longer, quoted per project. Shipping is free on orders over $300.",
           "No single delivery figure is published, because the estimate is generated at checkout from your destination and chosen service. That is where to look for a date, not in a policy page.",
-          "Dispatch and delivery are worth separating when an order feels slow. The one to three business day window covers only the time before the package leaves. Everything after that belongs to the carrier and the service level you chose.",
+          "Dispatch and delivery are worth separating when an order feels slow. The 24-hour window covers only the time before the package leaves. Everything after that belongs to the carrier and the service level you chose.",
           "<!-- OWNER FACT NEEDED: item 6. Carriers used and published delivery timeframes by service. A site-wide banner publishes free shipping on orders over $300; beyond that, rates are set at checkout. Naming the carriers would let this answer give real ranges instead of pointing at checkout. -->"
         ],
-        "plainAnswer": "Orders are typically processed and dispatched within one to three business days of payment confirmation. Delivery time after that depends on the service you select. Standard and expedited options appear at checkout, with estimated delivery times shown by destination before you complete the order. Custom synthesis needs longer, quoted per project. Shipping is free on orders over $300. No single delivery figure is published, because the estimate is generated at checkout from your destination and chosen service. That is where to look for a date, not in a policy page. Dispatch and delivery are worth separating when an order feels slow. The one to three business day window covers only the time before the package leaves. Everything after that belongs to the carrier and the service level you chose."
+        "plainAnswer": "Orders are typically processed and dispatched within 24 hours of payment confirmation. Delivery time after that depends on the service you select. Standard and expedited options appear at checkout, with estimated delivery times shown by destination before you complete the order. Custom synthesis needs longer, quoted per project. Shipping is free on orders over $300. No single delivery figure is published, because the estimate is generated at checkout from your destination and chosen service. That is where to look for a date, not in a policy page. Dispatch and delivery are worth separating when an order feels slow. The 24-hour window covers only the time before the package leaves. Everything after that belongs to the carrier and the service level you chose."
       },
       {
         "id": "when-will-i-get-my-tracking-number-what-if-my-tracking-isnt-updating",
@@ -219,12 +219,12 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
         "id": "can-i-change-my-shipping-address-after-ordering",
         "question": "Can I change my shipping address after ordering?",
         "paragraphs": [
-          "No address-change policy is published on the site. Orders are typically dispatched within one to three business days. A change request needs to reach support quickly to land before the package leaves. Contact the team through the [contact page](https://aminobased.com/contact-us) with your order number.",
+          "No address-change policy is published on the site. Orders are typically dispatched within 24 hours. A change request needs to reach support quickly to land before the package leaves. Contact the team through the [contact page](https://aminobased.com/contact-us) with your order number.",
           "Once a parcel is with the carrier, redirection is a carrier question and not a policy question. Options at that point depend on the service used and what that carrier permits.",
           "Cancellation is a separate route with a published rule. An order that has not yet shipped can be cancelled for a full refund, under the [refund policy](https://aminobased.com/refund-policy).",
           "<!-- OWNER FACT NEEDED: item 10. Whether the shipping address can be changed after ordering, and up to what point. -->"
         ],
-        "plainAnswer": "No address-change policy is published on the site. Orders are typically dispatched within one to three business days. A change request needs to reach support quickly to land before the package leaves. Contact the team through the contact page with your order number. Once a parcel is with the carrier, redirection is a carrier question and not a policy question. Options at that point depend on the service used and what that carrier permits. Cancellation is a separate route with a published rule. An order that has not yet shipped can be cancelled for a full refund, under the refund policy."
+        "plainAnswer": "No address-change policy is published on the site. Orders are typically dispatched within 24 hours. A change request needs to reach support quickly to land before the package leaves. Contact the team through the contact page with your order number. Once a parcel is with the carrier, redirection is a carrier question and not a policy question. Options at that point depend on the service used and what that carrier permits. Cancellation is a separate route with a published rule. An order that has not yet shipped can be cancelled for a full refund, under the refund policy."
       }
     ]
   },
@@ -247,7 +247,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
         },
         {
           "label": "Row 3. Specification versus result.",
-          "body": "The specification is the floor the batch had to clear. The result is what the instrument measured. A specification of ≥98.0% with a result of 99.9% means the batch cleared its floor comfortably. Neither number is a promise about the next batch."
+          "body": "The specification is the floor the batch had to clear. The result is what the instrument measured. A specification of ≥99.0% with a result of 99.8% means the batch cleared its floor comfortably. Neither number is a promise about the next batch."
         },
         {
           "label": "Row 4. Endotoxin.",
@@ -278,11 +278,11 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
         "id": "what-does-99-purity-actually-mean",
         "question": "What does 99% purity actually mean?",
         "paragraphs": [
-          "Purity by HPLC reports what proportion of the sample is the target compound. Amino Based publishes a minimum of 99% purity by high-performance liquid chromatography as its standard. One observed Certificate of Analysis sets its release specification at ≥98.0%, with one recent certificate reporting 99.9%. Both numbers describe the same measurement at different thresholds.",
-          "Specifications and results are worth separating. A specification is the floor a batch must clear to be released. A result is what the instrument actually measured on that batch. One recent certificate specifies ≥98.0% and reports 99.9%, which means the material cleared its floor by a wide margin.",
+          "Purity by HPLC reports what proportion of the sample is the target compound. Amino Based publishes a minimum of 99% purity by high-performance liquid chromatography as its standard.",
+          "Specifications and results are worth separating. A specification is the floor a batch must clear to be released. A result is what the instrument actually measured on that batch. A batch reporting 99.8% against a 99% floor, for example, has cleared it.",
           "What the figure does not cover matters just as much. Purity by HPLC is not net peptide content, which measures how much of the vial's total mass is peptide rather than residual salts and water. It is not sterility, and it is not a safety finding of any kind."
         ],
-        "plainAnswer": "Purity by HPLC reports what proportion of the sample is the target compound. Amino Based publishes a minimum of 99% purity by high-performance liquid chromatography as its standard. One observed Certificate of Analysis sets its release specification at ≥98.0%, with one recent certificate reporting 99.9%. Both numbers describe the same measurement at different thresholds. Specifications and results are worth separating. A specification is the floor a batch must clear to be released. A result is what the instrument actually measured on that batch. One recent certificate specifies ≥98.0% and reports 99.9%, which means the material cleared its floor by a wide margin. What the figure does not cover matters just as much. Purity by HPLC is not net peptide content, which measures how much of the vial's total mass is peptide rather than residual salts and water. It is not sterility, and it is not a safety finding of any kind."
+        "plainAnswer": "Purity by HPLC reports what proportion of the sample is the target compound. Amino Based publishes a minimum of 99% purity by high-performance liquid chromatography as its standard. Specifications and results are worth separating. A specification is the floor a batch must clear to be released. A result is what the instrument actually measured on that batch. A batch reporting 99.8% against a 99% floor, for example, has cleared it. What the figure does not cover matters just as much. Purity by HPLC is not net peptide content, which measures how much of the vial's total mass is peptide rather than residual salts and water. It is not sterility, and it is not a safety finding of any kind."
       },
       {
         "id": "what-is-the-difference-between-hplc-and-mass-spectrometry",
@@ -327,12 +327,12 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
         "id": "what-is-an-acceptable-purity-level-for-research-peptides",
         "question": "What is an acceptable purity level for research peptides?",
         "paragraphs": [
-          "Acceptable depends on the work, not on a universal threshold. Analytical and quantitative methods generally demand tighter purity than qualitative screening does. Amino Based publishes a minimum of 99% by HPLC as its standard. One observed certificate sets its release specification at ≥98.0%. Sufficiency is a judgement that belongs to your method.",
+          "Acceptable depends on the work, not on a universal threshold. Analytical and quantitative methods generally demand tighter purity than qualitative screening does. Amino Based publishes a minimum of 99% by HPLC as its standard. Sufficiency is a judgement that belongs to your method.",
           "Two figures often get conflated at this point. HPLC purity describes the proportion of the sample that is the target compound. Net peptide content describes how much of the vial's mass is peptide at all, with the remainder typically counterions, residual solvent and water.",
           "For quantitative work the second figure is often the one that matters, since it determines how much peptide is actually present. A certificate reporting only HPLC purity leaves that question open.",
           "<!-- OWNER FACT NEEDED: items 14 and 15. A named laboratory and a single working retrieval method would let this answer become the numbered walkthrough the brief specifies. Until both exist, promising verification the site cannot deliver would be worse than stating the limit. -->"
         ],
-        "plainAnswer": "Acceptable depends on the work, not on a universal threshold. Analytical and quantitative methods generally demand tighter purity than qualitative screening does. Amino Based publishes a minimum of 99% by HPLC as its standard. One observed certificate sets its release specification at ≥98.0%. Sufficiency is a judgement that belongs to your method. Two figures often get conflated at this point. HPLC purity describes the proportion of the sample that is the target compound. Net peptide content describes how much of the vial's mass is peptide at all, with the remainder typically counterions, residual solvent and water. For quantitative work the second figure is often the one that matters, since it determines how much peptide is actually present. A certificate reporting only HPLC purity leaves that question open."
+        "plainAnswer": "Acceptable depends on the work, not on a universal threshold. Analytical and quantitative methods generally demand tighter purity than qualitative screening does. Amino Based publishes a minimum of 99% by HPLC as its standard. Sufficiency is a judgement that belongs to your method. Two figures often get conflated at this point. HPLC purity describes the proportion of the sample that is the target compound. Net peptide content describes how much of the vial's mass is peptide at all, with the remainder typically counterions, residual solvent and water. For quantitative work the second figure is often the one that matters, since it determines how much peptide is actually present. A certificate reporting only HPLC purity leaves that question open."
       },
       {
         "id": "can-i-send-a-sample-for-independent-testing-myself",
@@ -359,10 +359,10 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
         "question": "Do you offer custom synthesis?",
         "paragraphs": [
           "Yes, Amino Based takes custom synthesis requests. Send your target sequence, required purity threshold and quantity, along with any modifications such as amidation, acetylation or conjugation. The team returns a quotation with a projected timeline. Custom synthesis carries longer processing than catalogue products, and that timing is communicated when the order is placed.",
-          "Two things follow from custom work that differ from a catalogue order. Processing time is quoted per project and falls outside the standard 1 to 3 business day dispatch window. Custom and made-to-order synthesis is also non-refundable unless it arrives defective, under the [refund policy](https://aminobased.com/refund-policy).",
+          "Two things follow from custom work that differ from a catalogue order. Processing time is quoted per project and falls outside the standard 24-hour dispatch window. Custom and made-to-order synthesis is also non-refundable unless it arrives defective, under the [refund policy](https://aminobased.com/refund-policy).",
           "Institutional buyers have a separate path worth knowing. Amino Based states it supplies purchase orders, W-9 forms, batch documentation and COA archives on request, which covers most procurement requirements."
         ],
-        "plainAnswer": "Yes, Amino Based takes custom synthesis requests. Send your target sequence, required purity threshold and quantity, along with any modifications such as amidation, acetylation or conjugation. The team returns a quotation with a projected timeline. Custom synthesis carries longer processing than catalogue products, and that timing is communicated when the order is placed. Two things follow from custom work that differ from a catalogue order. Processing time is quoted per project and falls outside the standard 1 to 3 business day dispatch window. Custom and made-to-order synthesis is also non-refundable unless it arrives defective, under the refund policy. Institutional buyers have a separate path worth knowing. Amino Based states it supplies purchase orders, W-9 forms, batch documentation and COA archives on request, which covers most procurement requirements."
+        "plainAnswer": "Yes, Amino Based takes custom synthesis requests. Send your target sequence, required purity threshold and quantity, along with any modifications such as amidation, acetylation or conjugation. The team returns a quotation with a projected timeline. Custom synthesis carries longer processing than catalogue products, and that timing is communicated when the order is placed. Two things follow from custom work that differ from a catalogue order. Processing time is quoted per project and falls outside the standard 24-hour dispatch window. Custom and made-to-order synthesis is also non-refundable unless it arrives defective, under the refund policy. Institutional buyers have a separate path worth knowing. Amino Based states it supplies purchase orders, W-9 forms, batch documentation and COA archives on request, which covers most procurement requirements."
       }
     ]
   },
@@ -530,12 +530,12 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
         "id": "can-i-cancel-or-modify-my-order",
         "question": "Can I cancel or modify my order?",
         "paragraphs": [
-          "Amino Based states that orders may be cancelled for a full refund if they have not yet shipped. Once an order has shipped, the policy says it falls under the return terms instead. Since the shipping policy puts dispatch at one to three business days, the cancellation window is short.",
+          "Amino Based states that orders may be cancelled for a full refund if they have not yet shipped. Once an order has shipped, the policy says it falls under the return terms instead. Since the shipping policy puts dispatch within 24 hours, the cancellation window is short.",
           "Custom synthesis runs on a different schedule, with processing time communicated at the time of order. That extends the window in one sense. Custom work is also named as non-refundable once made unless defective, which makes early cancellation the only clean exit.",
-          "Modification is a narrower question than cancellation, and the published policy addresses cancellation only. Contacting support quickly is the practical move either way, since dispatch can happen the next business day.",
+          "Modification is a narrower question than cancellation, and the published policy addresses cancellation only. Contacting support quickly is the practical move either way, since dispatch happens within 24 hours.",
           "<!-- OWNER FACT NEEDED: item 10. Whether a shipping address can be changed after ordering, and up to what point. -->"
         ],
-        "plainAnswer": "Amino Based states that orders may be cancelled for a full refund if they have not yet shipped. Once an order has shipped, the policy says it falls under the return terms instead. Since the shipping policy puts dispatch at one to three business days, the cancellation window is short. Custom synthesis runs on a different schedule, with processing time communicated at the time of order. That extends the window in one sense. Custom work is also named as non-refundable once made unless defective, which makes early cancellation the only clean exit. Modification is a narrower question than cancellation, and the published policy addresses cancellation only. Contacting support quickly is the practical move either way, since dispatch can happen the next business day."
+        "plainAnswer": "Amino Based states that orders may be cancelled for a full refund if they have not yet shipped. Once an order has shipped, the policy says it falls under the return terms instead. Since the shipping policy puts dispatch within 24 hours, the cancellation window is short. Custom synthesis runs on a different schedule, with processing time communicated at the time of order. That extends the window in one sense. Custom work is also named as non-refundable once made unless defective, which makes early cancellation the only clean exit. Modification is a narrower question than cancellation, and the published policy addresses cancellation only. Contacting support quickly is the practical move either way, since dispatch happens within 24 hours."
       },
       {
         "id": "what-if-my-order-never-arrives",
@@ -840,7 +840,7 @@ export const ALL_VISIBLE_FAQS = [
     "id": "how-long-does-shipping-take",
     "category": "shipping-and-delivery",
     "question": "How long does shipping take?",
-    "plainAnswer": "Orders are typically processed and dispatched within one to three business days of payment confirmation. Delivery time after that depends on the service you select. Standard and expedited options appear at checkout, with estimated delivery times shown by destination before you complete the order. Custom synthesis needs longer, quoted per project. Shipping is free on orders over $300. No single delivery figure is published, because the estimate is generated at checkout from your destination and chosen service. That is where to look for a date, not in a policy page. Dispatch and delivery are worth separating when an order feels slow. The one to three business day window covers only the time before the package leaves. Everything after that belongs to the carrier and the service level you chose."
+    "plainAnswer": "Orders are typically processed and dispatched within 24 hours of payment confirmation. Delivery time after that depends on the service you select. Standard and expedited options appear at checkout, with estimated delivery times shown by destination before you complete the order. Custom synthesis needs longer, quoted per project. Shipping is free on orders over $300. No single delivery figure is published, because the estimate is generated at checkout from your destination and chosen service. That is where to look for a date, not in a policy page. Dispatch and delivery are worth separating when an order feels slow. The 24-hour window covers only the time before the package leaves. Everything after that belongs to the carrier and the service level you chose."
   },
   {
     "id": "when-will-i-get-my-tracking-number-what-if-my-tracking-isnt-updating",
@@ -888,7 +888,7 @@ export const ALL_VISIBLE_FAQS = [
     "id": "can-i-change-my-shipping-address-after-ordering",
     "category": "shipping-and-delivery",
     "question": "Can I change my shipping address after ordering?",
-    "plainAnswer": "No address-change policy is published on the site. Orders are typically dispatched within one to three business days. A change request needs to reach support quickly to land before the package leaves. Contact the team through the contact page with your order number. Once a parcel is with the carrier, redirection is a carrier question and not a policy question. Options at that point depend on the service used and what that carrier permits. Cancellation is a separate route with a published rule. An order that has not yet shipped can be cancelled for a full refund, under the refund policy."
+    "plainAnswer": "No address-change policy is published on the site. Orders are typically dispatched within 24 hours. A change request needs to reach support quickly to land before the package leaves. Contact the team through the contact page with your order number. Once a parcel is with the carrier, redirection is a carrier question and not a policy question. Options at that point depend on the service used and what that carrier permits. Cancellation is a separate route with a published rule. An order that has not yet shipped can be cancelled for a full refund, under the refund policy."
   },
   {
     "id": "are-your-peptides-third-party-tested",
@@ -900,7 +900,7 @@ export const ALL_VISIBLE_FAQS = [
     "id": "what-does-99-purity-actually-mean",
     "category": "product-quality-and-coas",
     "question": "What does 99% purity actually mean?",
-    "plainAnswer": "Purity by HPLC reports what proportion of the sample is the target compound. Amino Based publishes a minimum of 99% purity by high-performance liquid chromatography as its standard. One observed Certificate of Analysis sets its release specification at ≥98.0%, with one recent certificate reporting 99.9%. Both numbers describe the same measurement at different thresholds. Specifications and results are worth separating. A specification is the floor a batch must clear to be released. A result is what the instrument actually measured on that batch. One recent certificate specifies ≥98.0% and reports 99.9%, which means the material cleared its floor by a wide margin. What the figure does not cover matters just as much. Purity by HPLC is not net peptide content, which measures how much of the vial's total mass is peptide rather than residual salts and water. It is not sterility, and it is not a safety finding of any kind."
+    "plainAnswer": "Purity by HPLC reports what proportion of the sample is the target compound. Amino Based publishes a minimum of 99% purity by high-performance liquid chromatography as its standard. Specifications and results are worth separating. A specification is the floor a batch must clear to be released. A result is what the instrument actually measured on that batch. A batch reporting 99.8% against a 99% floor, for example, has cleared it. What the figure does not cover matters just as much. Purity by HPLC is not net peptide content, which measures how much of the vial's total mass is peptide rather than residual salts and water. It is not sterility, and it is not a safety finding of any kind."
   },
   {
     "id": "what-is-the-difference-between-hplc-and-mass-spectrometry",
@@ -930,7 +930,7 @@ export const ALL_VISIBLE_FAQS = [
     "id": "what-is-an-acceptable-purity-level-for-research-peptides",
     "category": "product-quality-and-coas",
     "question": "What is an acceptable purity level for research peptides?",
-    "plainAnswer": "Acceptable depends on the work, not on a universal threshold. Analytical and quantitative methods generally demand tighter purity than qualitative screening does. Amino Based publishes a minimum of 99% by HPLC as its standard. One observed certificate sets its release specification at ≥98.0%. Sufficiency is a judgement that belongs to your method. Two figures often get conflated at this point. HPLC purity describes the proportion of the sample that is the target compound. Net peptide content describes how much of the vial's mass is peptide at all, with the remainder typically counterions, residual solvent and water. For quantitative work the second figure is often the one that matters, since it determines how much peptide is actually present. A certificate reporting only HPLC purity leaves that question open."
+    "plainAnswer": "Acceptable depends on the work, not on a universal threshold. Analytical and quantitative methods generally demand tighter purity than qualitative screening does. Amino Based publishes a minimum of 99% by HPLC as its standard. Sufficiency is a judgement that belongs to your method. Two figures often get conflated at this point. HPLC purity describes the proportion of the sample that is the target compound. Net peptide content describes how much of the vial's mass is peptide at all, with the remainder typically counterions, residual solvent and water. For quantitative work the second figure is often the one that matters, since it determines how much peptide is actually present. A certificate reporting only HPLC purity leaves that question open."
   },
   {
     "id": "can-i-send-a-sample-for-independent-testing-myself",
@@ -948,7 +948,7 @@ export const ALL_VISIBLE_FAQS = [
     "id": "do-you-offer-custom-synthesis",
     "category": "product-quality-and-coas",
     "question": "Do you offer custom synthesis?",
-    "plainAnswer": "Yes, Amino Based takes custom synthesis requests. Send your target sequence, required purity threshold and quantity, along with any modifications such as amidation, acetylation or conjugation. The team returns a quotation with a projected timeline. Custom synthesis carries longer processing than catalogue products, and that timing is communicated when the order is placed. Two things follow from custom work that differ from a catalogue order. Processing time is quoted per project and falls outside the standard 1 to 3 business day dispatch window. Custom and made-to-order synthesis is also non-refundable unless it arrives defective, under the refund policy. Institutional buyers have a separate path worth knowing. Amino Based states it supplies purchase orders, W-9 forms, batch documentation and COA archives on request, which covers most procurement requirements."
+    "plainAnswer": "Yes, Amino Based takes custom synthesis requests. Send your target sequence, required purity threshold and quantity, along with any modifications such as amidation, acetylation or conjugation. The team returns a quotation with a projected timeline. Custom synthesis carries longer processing than catalogue products, and that timing is communicated when the order is placed. Two things follow from custom work that differ from a catalogue order. Processing time is quoted per project and falls outside the standard 24-hour dispatch window. Custom and made-to-order synthesis is also non-refundable unless it arrives defective, under the refund policy. Institutional buyers have a separate path worth knowing. Amino Based states it supplies purchase orders, W-9 forms, batch documentation and COA archives on request, which covers most procurement requirements."
   },
   {
     "id": "how-do-i-store-peptides-freezer-or-fridge-for-lyophilized-peptides",
@@ -1008,7 +1008,7 @@ export const ALL_VISIBLE_FAQS = [
     "id": "can-i-cancel-or-modify-my-order",
     "category": "returns-refunds-and-order-changes",
     "question": "Can I cancel or modify my order?",
-    "plainAnswer": "Amino Based states that orders may be cancelled for a full refund if they have not yet shipped. Once an order has shipped, the policy says it falls under the return terms instead. Since the shipping policy puts dispatch at one to three business days, the cancellation window is short. Custom synthesis runs on a different schedule, with processing time communicated at the time of order. That extends the window in one sense. Custom work is also named as non-refundable once made unless defective, which makes early cancellation the only clean exit. Modification is a narrower question than cancellation, and the published policy addresses cancellation only. Contacting support quickly is the practical move either way, since dispatch can happen the next business day."
+    "plainAnswer": "Amino Based states that orders may be cancelled for a full refund if they have not yet shipped. Once an order has shipped, the policy says it falls under the return terms instead. Since the shipping policy puts dispatch within 24 hours, the cancellation window is short. Custom synthesis runs on a different schedule, with processing time communicated at the time of order. That extends the window in one sense. Custom work is also named as non-refundable once made unless defective, which makes early cancellation the only clean exit. Modification is a narrower question than cancellation, and the published policy addresses cancellation only. Contacting support quickly is the practical move either way, since dispatch happens within 24 hours."
   },
   {
     "id": "what-if-my-order-never-arrives",

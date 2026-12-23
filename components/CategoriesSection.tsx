@@ -73,7 +73,7 @@ export const RESEARCH_CATEGORIES: ResearchCategoryItem[] = [
     pathway: "BDNF & Central Neurotransmission",
     slug: "cognitive-nootropic-research-compounds",
     image: "/assets/categories/creative_04_cognitive.webp",
-    compounds: ["Semax", "Selank", "Noopept"],
+    compounds: ["Semax", "Selank"],
     purity: "≥99.5%",
     accentColor: "#2563eb", // Royal blue
   },
@@ -103,23 +103,12 @@ export const RESEARCH_CATEGORIES: ResearchCategoryItem[] = [
     number: "07",
     title: "Cosmetic &\nSkin",
     subtitle: "Extracellular Matrix & Dermal Remodeling",
-    pathway: "Dermal Matrixyl & Copper Tripeptide",
+    pathway: "Copper Tripeptide & Cosmetic Peptides",
     slug: "cosmetic-skin-research-compounds",
     image: "/assets/categories/creative_07_cosmetic.webp",
-    compounds: ["GHK-Cu", "Matrixyl 3000", "Snap-8"],
+    compounds: ["GHK-Cu", "Snap-8"],
     purity: "≥99.7%",
     accentColor: "#db2777", // Pink
-  },
-  {
-    number: "08",
-    title: "Nasal\nSprays",
-    subtitle: "Rapid Transnasal Delivery Peptides",
-    pathway: "Mucosal & Blood-Brain Permeation",
-    slug: "nasal-sprays",
-    image: "/assets/categories/creative_08_nasal.webp",
-    compounds: ["Semaglutide Spray", "Semax Spray", "Selank Spray"],
-    purity: "≥99.3%",
-    accentColor: "#0d9488", // Teal
   },
 ];
 
@@ -191,7 +180,7 @@ export default function CategoriesSection({ categories: _unused }: CategoriesSec
               RESEARCH CLASSIFICATIONS
             </span>
             <span className="text-[10px] text-neutral-400 font-mono">|</span>
-            <span className="text-[10px] font-medium text-neutral-500">8 Curated Pathways</span>
+            <span className="text-[10px] font-medium text-neutral-500">{RESEARCH_CATEGORIES.length} Curated Pathways</span>
           </div>
           <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-black tracking-tight text-[#09090B] uppercase font-sans leading-tight">
             SELECT BY CATEGORY

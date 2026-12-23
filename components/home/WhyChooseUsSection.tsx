@@ -73,9 +73,9 @@ const CARDS: WhyChooseCard[] = [
   },
   {
     number: "04",
-    title: "Same-Day Cold-Chain Dispatch",
+    title: "24-Hour Cold-Chain Dispatch",
     bullets: [
-      "Domestic synthesis fulfillment: orders placed before 2:00 PM EST dispatch same-day from our US facility.",
+      "Domestic synthesis fulfillment: orders dispatch within 24 hours from our US facility.",
       "Shipped in temperature-buffered, crush-resistant discreet packaging with real-time end-to-end tracking.",
     ],
     href: "/shop",

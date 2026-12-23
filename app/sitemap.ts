@@ -6,6 +6,7 @@ import { siteUrl } from "@/lib/siteUrl";
 import { isIndexableRequest, resolveRequestHost } from "@/lib/indexability";
 import { toShopCardProducts } from "@/lib/shopCardProduct";
 import type { ShopProduct } from "@/lib/types/shop";
+import { DEFAULT_RESEARCH_BLOGS } from "@/lib/defaultBlogs";
 
 const STATIC_ROUTES: Array<{ path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }> = [
   { path: "", priority: 1, changeFrequency: "daily" },
@@ -75,7 +76,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       limit: 1000,
       depth: 0,
     });
-    for (const post of posts.docs) {
+    // The blog pages fall back to the built-in articles when the database has none,
+    // so the sitemap has to list the same ones.
+    const listed: Array<{ slug?: string | null; updatedAt?: string | null }> = posts.docs.length
+      ? posts.docs
+      : DEFAULT_RESEARCH_BLOGS;
+    for (const post of listed) {
       if (!post.slug) continue;
       const cleanSlug = String(post.slug).replace(/^\/+/, "");
       entries.push({

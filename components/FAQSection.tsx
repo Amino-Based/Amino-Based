@@ -7,6 +7,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { DEFAULT_FAQS } from "@/lib/defaultFaqs";
+import { renderBold } from "@/lib/renderBold";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -237,7 +238,7 @@ export default function FAQSection({
                       >
                         <div className={isOpen ? "overflow-visible min-h-0" : "overflow-hidden min-h-0"}>
                           <div className="px-5 sm:px-6 pb-6 pt-3 text-xs sm:text-sm text-[#71717A] leading-relaxed border-t border-gray-100/80">
-                            {item.answer}
+                            {typeof item.answer === "string" ? renderBold(item.answer) : item.answer}
                           </div>
                         </div>
                       </div>

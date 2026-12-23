@@ -86,12 +86,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!post) return { title: "Article Not Found | Amino Based" };
 
   const cleanSlug = slug.replace(/^\/+/, "");
-  // Strict rule: Title max 60 characters
-  let title = `${post.title} | Amino Based`;
-  if (title.length > 60) {
-    const maxTitleLen = 60 - " | Amino Based".length;
-    title = `${post.title.slice(0, maxTitleLen).trim()} | Amino Based`;
-  }
+  // Keep the headline whole: drop the brand suffix rather than cutting words to fit 60 characters.
+  const branded = `${post.title} | Amino Based`;
+  const title = branded.length > 60 ? post.title : branded;
 
   // Strict rule: Meta description max 155 characters
   let description = post.excerpt || "Technical peptide research monograph by the Amino Based research team.";

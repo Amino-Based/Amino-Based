@@ -131,11 +131,6 @@ const jsonLd = {
 
 const STATS = [
   {
-    value: "10+",
-    label: "Years in Synthesis",
-    sub: "Dedicated peptide research & automated SPPS experience.",
-  },
-  {
     value: "1,000+",
     label: "Verified Batches",
     sub: "Independently documented synthesis lots released to labs.",
@@ -164,7 +159,6 @@ const PARTNERS = [
 const CATALOG_ITEMS = [
   {
     title: "Metabolic & Incretin Research",
-    count: "15+ Compounds",
     tag: "Dual & Triple Agonists",
     image: "/assets/about/creative_metabolic.webp",
     description: "Tirzepatide, Semaglutide, Retatrutide and novel incretin receptor probes for cellular metabolic assays.",
@@ -172,7 +166,6 @@ const CATALOG_ITEMS = [
   },
   {
     title: "Cellular Repair & Tissue Motility",
-    count: "20+ Compounds",
     tag: "Cytoprotective Sequences",
     image: "/assets/about/creative_repair.webp",
     description: "BPC-157, TB-500, KPV and angiogenic signalling peptides synthesized for tissue regeneration studies.",
@@ -180,7 +173,6 @@ const CATALOG_ITEMS = [
   },
   {
     title: "Mitochondrial & Cellular Longevity",
-    count: "25+ Compounds",
     tag: "Mitochondrial Probes",
     image: "/assets/about/creative_longevity.webp",
     description: "MOTS-c, SS-31, Epithalon and NAD+ pathway modulators for oxidative stress and mitochondrial kinetics.",
@@ -338,7 +330,7 @@ export default function AboutUsPage() {
           </div>
 
           {/* Right Column: 2x2 Metric Grid (Clean Minimalist Cards) */}
-          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 sm:[&>*:last-child:nth-child(odd)]:col-span-2">
             {STATS.map((stat, idx) => (
               <div
                 key={idx}
@@ -468,9 +460,6 @@ export default function AboutUsPage() {
 
                   {/* Bottom Text Over Image */}
                   <div className="absolute bottom-4 left-4 right-4 text-white space-y-1">
-                    <div className="text-xs font-mono text-[#0096c8] font-bold">
-                      {item.count}
-                    </div>
                     <h3 className="text-xl font-serif font-normal leading-snug">
                       {item.title}
                     </h3>

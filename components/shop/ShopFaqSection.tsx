@@ -45,7 +45,7 @@ const DEFAULT_SHOP_FAQS: ShopFaqItem[] = [
   {
     question: "What are the shipping timeframes and order fulfillment policies?",
     answer:
-      "Orders placed before 2:00 PM EST Monday through Friday are processed and dispatched the same business day. We ship via expedited tracked couriers with typical delivery in 1 to 3 business days within the continental United States. Real-time tracking and delivery confirmation are sent directly to your email upon fulfillment.",
+      "Orders are processed and dispatched within 24 hours. We ship via expedited tracked couriers with typical delivery in 1 to 3 business days within the continental United States. Real-time tracking and delivery confirmation are sent directly to your email upon fulfillment.",
   },
   {
     question: "Can academic institutions or biotechnology facilities place custom or bulk orders?",
@@ -65,7 +65,7 @@ const DEFAULT_SHOP_FAQS: ShopFaqItem[] = [
   {
     question: "What is your replacement policy if a shipment is compromised in transit?",
     answer:
-      "Every parcel is protected under our Guaranteed Cold-Chain & Arrival Policy. If your package is damaged, delayed by carrier exception, or compromised in transit, notify our scientific support desk within 48 hours for immediate same-day priority dispatch of replacement vials at zero additional expense.",
+      "Every parcel is protected under our Guaranteed Cold-Chain & Arrival Policy. If your package is damaged, delayed by carrier exception, or compromised in transit, notify our scientific support desk within 48 hours for priority dispatch of replacement vials within 24 hours at zero additional expense.",
   },
 ];
 

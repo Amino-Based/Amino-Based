@@ -326,12 +326,6 @@ export default function ContactUsPage() {
                 <Navigation className="w-3.5 h-3.5" />
               </a>
             </div>
-
-            <div className="flex items-center gap-1.5 text-xs text-[#0F172A] font-semibold pt-2 border-t border-gray-100">
-              <span>4.9</span>
-              <span className="text-amber-500 tracking-tighter">★★★★★</span>
-              <span className="text-xs text-[#64748B] font-normal ml-0.5">(184 reviews)</span>
-            </div>
           </div>
 
           {/* Subtle bottom gradient vignette */}

@@ -22,6 +22,7 @@ import { resolveMediaUrl, type ShopProduct } from "@/lib/types/shop";
 import { type ProductRelatedPost } from "@/lib/types/blog";
 import type { ShopMockProduct } from "@/lib/shopCardProduct";
 import { resolveProductImageUrl } from "@/lib/products/productImage";
+import { renderBold } from "@/lib/renderBold";
 
 /**
  * Renders CMS long-form copy as discrete paragraphs.
@@ -31,7 +32,7 @@ import { resolveProductImageUrl } from "@/lib/products/productImage";
  * break, so multi-paragraph copy arrives as one unbroken block of text. Splitting on
  * blank lines restores the authored structure.
  *
- * Content is rendered as text nodes only - no HTML is interpreted.
+ * `**bold**` becomes <strong>. No HTML is interpreted.
  */
 function DossierProse({ text }: { text?: string | null }) {
   const paragraphs = (text ?? "")
@@ -44,7 +45,7 @@ function DossierProse({ text }: { text?: string | null }) {
   return (
     <div className="space-y-3">
       {paragraphs.map((paragraph, index) => (
-        <p key={index}>{paragraph}</p>
+        <p key={index}>{renderBold(paragraph)}</p>
       ))}
     </div>
   );
@@ -509,7 +510,7 @@ export default function ProductClient({
                 {openRightAccordions.shipping && (
                   <div className="pt-3.5 pb-1 text-sm sm:text-[15px] text-[#475569] leading-relaxed space-y-2">
                     <p>
-                      Orders placed before 2:00 PM EST ship same-day via temperature-regulated expedited carrier directly from our United States facility.
+                      Orders ship within 24 hours via temperature-regulated expedited carrier directly from our United States facility.
                     </p>
                     <p>
                       All vials are packed in insulated protective enclosures with cold-packs to preserve chemical integrity during transit.
@@ -690,7 +691,7 @@ export default function ProductClient({
                 {openRightAccordions.shipping && (
                   <div className="pt-3 pb-1 text-sm text-[#475569] leading-relaxed space-y-2">
                     <p>
-                      Orders placed before 2:00 PM EST ship same-day via temperature-regulated carrier from our US facility.
+                      Orders ship within 24 hours via temperature-regulated carrier from our US facility.
                     </p>
                     <p>
                       Insulated packaging with cold packs preserves chemical integrity in transit.

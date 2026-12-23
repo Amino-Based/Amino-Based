@@ -341,7 +341,7 @@ export default function SearchOverlay({
                     </span>
                   </div>
                   <span className="text-[11px] font-semibold text-neutral-300 group-hover:text-white flex items-center gap-1 transition-colors">
-                    All 98 Lots <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                    All Compounds <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                   </span>
                 </Link>
               </div>

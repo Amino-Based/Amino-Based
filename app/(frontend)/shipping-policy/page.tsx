@@ -38,7 +38,7 @@ export default function ShippingPolicyPage() {
         <p>
           All catalog peptides are maintained in state-of-the-art cryogenic storage suites in the United States. Following payment
           authorization and laboratory address verification, orders are processed, thermally packed, and released to our courier
-          partners within <strong>1 to 3 business days</strong> (Monday through Friday, excluding federal holidays).
+          partners within <strong>24 hours</strong>.
         </p>
         <p>
           Custom synthesis sequences, high-volume academic reservations, or specialized lyophilization batches follow distinct

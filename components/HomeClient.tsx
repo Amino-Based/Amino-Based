@@ -45,7 +45,6 @@ import MilitaryDiscountSection from "@/components/MilitaryDiscountSection";
 import FAQSection from "@/components/FAQSection";
 import ContactSection from "@/components/contact/ContactSection";
 import FluidVialVisual from "@/components/home/FluidVialVisual";
-import HangingSpraysVisual from "@/components/home/HangingSpraysVisual";
 import InteractiveBrandChamber from "@/components/home/InteractiveBrandChamber";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -156,18 +155,6 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
       isFluidAnimated: true,
     },
     {
-      title: "Calibrated Metered Nasal Sprays",
-      category: "Intranasal Aerosol",
-      badge: "0.1ml Precision Mist",
-      image: "/assets/format_sprays_suspended_lineup.jpg",
-      desc: "Engineered intranasal delivery systems for mucosal neuropeptide and cognitive research sequences.",
-      href: "/shop?category=nasal-sprays",
-      btnText: "Explore Sprays",
-      iconType: "activity",
-      isFluidAnimated: false,
-      isHangingAnimated: true,
-    },
-    {
       title: "Synergistic Multi-Peptide Blends",
       category: "Concentrate Matrix",
       badge: "GHK-Cu · BPC · TB · KPV",
@@ -194,7 +181,6 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
   const labBannerRef = useRef<HTMLDivElement>(null);
   const labCardRef = useRef<HTMLDivElement>(null);
   const labTextRef = useRef<HTMLDivElement>(null);
-  const labPurityRef = useRef<HTMLSpanElement>(null);
   const advantagesRef = useRef<HTMLElement>(null);
   const webinarsRef = useRef<HTMLElement>(null);
   const teamRef = useRef<HTMLElement>(null);
@@ -655,7 +641,6 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
     Matches the exact video scroll choreography:
     - As the user scrolls into the section, the background laboratory banner slides in from right to left into position.
     - As scrolling continues, the small Chromatogram HUD card slides up above that banner into the right column.
-    - Purity counter dynamically counts from 95.2% up to 99.8% scrubbed against scroll.
     - Fully bidirectional: smoothly reverses when scrolling upward.
   */
   useGSAP(
@@ -759,23 +744,6 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
           0.1
         );
 
-        // Stage 2: Purity counter dynamically counts up scrubbed to scroll
-        const countObj = { val: 95.5 };
-        tl.to(
-          countObj,
-          {
-            val: 99.8,
-            duration: 0.65,
-            ease: "none",
-            onUpdate: () => {
-              if (labPurityRef.current) {
-                labPurityRef.current.textContent = countObj.val.toFixed(1);
-              }
-            },
-          },
-          0.05
-        );
-
         return () => {
           tl.scrollTrigger?.kill();
           tl.kill();
@@ -803,22 +771,6 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
           tl.to(text, { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 0.05);
         }
         tl.to(card, { y: 0, scale: 1, opacity: 1, duration: 0.5, ease: "power2.out" }, 0.3);
-
-        const countObj = { val: 95.5 };
-        tl.to(
-          countObj,
-          {
-            val: 99.8,
-            duration: 0.4,
-            ease: "none",
-            onUpdate: () => {
-              if (labPurityRef.current) {
-                labPurityRef.current.textContent = countObj.val.toFixed(1);
-              }
-            },
-          },
-          0.35
-        );
 
         return () => {
           tl.scrollTrigger?.kill();
@@ -1117,17 +1069,11 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
 
               <div className="flex flex-wrap items-center gap-4 mb-10">
                 <Link
-                  href="/products"
+                  href="/shop"
                   className="px-8 py-3.5 rounded-full bg-[#0F0F11] text-white hover:bg-[#27272A] transition-all text-xs font-semibold uppercase tracking-widest flex items-center gap-2 group shadow-sm"
                 >
                   EXPLORE PEPTIDES
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                </Link>
-                <Link
-                  href="/contact-us"
-                  className="px-8 py-3.5 rounded-full border border-[#0F0F11] text-[#0F0F11] hover:bg-[#0F0F11] hover:text-white transition-all text-xs font-semibold uppercase tracking-widest flex items-center gap-2 group shadow-sm"
-                >
-                  MAKE AN APPOINTMENT
                 </Link>
               </div>
 
@@ -1135,7 +1081,7 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
               <div className="hidden sm:flex flex-wrap items-center gap-4 pt-1">
                 {/* Product Card 1: BPC-157 */}
                 <Link
-                  href="/products"
+                  href="/product/bpc-157"
                   className="group flex items-center gap-3.5 bg-white/90 backdrop-blur-md border border-white/80 rounded-2xl p-2.5 pr-4 shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:shadow-[0_12px_36px_rgba(0,0,0,0.08)] transition-all hover:-translate-y-0.5"
                 >
                   <div className="w-12 h-14 relative bg-[#F4F4F6] rounded-xl overflow-hidden flex items-center justify-center p-1 shrink-0">
@@ -1150,10 +1096,7 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
                     <span className="text-[11px] font-semibold text-[#0F0F11] tracking-tight">
                       BPC-157 5mg
                     </span>
-                    <div className="flex items-center gap-2 mt-0.5">
-                      <span className="text-xs font-bold text-[#0F0F11]">$54.00</span>
-                      <span className="text-[10px] text-[#71717A] font-medium">-20%</span>
-                    </div>
+                    <span className="text-[10px] text-[#71717A] font-medium mt-0.5">View product</span>
                   </div>
                   <div className="w-7 h-7 rounded-full bg-[#0F0F11] text-white flex items-center justify-center ml-2 group-hover:bg-[#27272A] transition-colors shrink-0">
                     <Plus className="w-3.5 h-3.5" />
@@ -1162,7 +1105,7 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
 
                 {/* Product Card 2: Semaglutide */}
                 <Link
-                  href="/products"
+                  href="/product/semaglutide"
                   className="group flex items-center gap-3.5 bg-white/90 backdrop-blur-md border border-white/80 rounded-2xl p-2.5 pr-4 shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:shadow-[0_12px_36px_rgba(0,0,0,0.08)] transition-all hover:-translate-y-0.5"
                 >
                   <div className="w-12 h-14 relative bg-[#F4F4F6] rounded-xl overflow-hidden flex items-center justify-center p-1 shrink-0">
@@ -1177,10 +1120,7 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
                     <span className="text-[11px] font-semibold text-[#0F0F11] tracking-tight">
                       Semaglutide 5mg
                     </span>
-                    <div className="flex items-center gap-2 mt-0.5">
-                      <span className="text-xs font-bold text-[#0F0F11]">$68.00</span>
-                      <span className="text-[10px] text-[#71717A] font-medium">-25%</span>
-                    </div>
+                    <span className="text-[10px] text-[#71717A] font-medium mt-0.5">View product</span>
                   </div>
                   <div className="w-7 h-7 rounded-full bg-[#0F0F11] text-white flex items-center justify-center ml-2 group-hover:bg-[#27272A] transition-colors shrink-0">
                     <Plus className="w-3.5 h-3.5" />
@@ -1268,9 +1208,6 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
             <div className="flex items-center gap-6">
               <span className="text-4xl md:text-5xl font-light text-[#0F0F11] tracking-tighter">01</span>
               <div>
-                <span className="text-[10px] font-bold text-[#A1A1AA] uppercase tracking-widest block mb-1">
-                  2022-08-30
-                </span>
                 <h3 className="text-lg md:text-xl font-serif font-normal text-[#0F0F11]">
                   What a Certificate of Analysis actually proves
                 </h3>
@@ -1350,19 +1287,11 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-8 md:gap-12">
+              <div className="grid grid-cols-3 gap-4 md:gap-8">
                 {/* Figures count up while the captions resolve, exactly as in reference video 00:04 */}
-                <div className="pb-4 border-b border-gray-200">
+                <div className="pt-2">
                   <div className="text-4xl sm:text-5xl font-light tracking-tight text-[#0F0F11] mb-2">
-                    <CountUp value={15} />
-                  </div>
-                  <div className="text-xs uppercase tracking-widest text-[#71717A] font-medium">
-                    Years in peptide synthesis
-                  </div>
-                </div>
-                <div className="pb-4 border-b border-gray-200">
-                  <div className="text-4xl sm:text-5xl font-light tracking-tight text-[#0F0F11] mb-2">
-                    <CountUp value={50} suffix="+" />
+                    <CountUp value={50} />
                   </div>
                   <div className="text-xs uppercase tracking-widest text-[#71717A] font-medium">
                     Catalogue compounds
@@ -1615,7 +1544,7 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
                       {
                         title: "Global Reach",
                         metric: "<24h US Cold-Chain",
-                        desc: "Same-day temperature-buffered cold-chain dispatch from our US facility for orders placed before 2:00 PM EST.",
+                        desc: "Temperature-buffered cold-chain dispatch from our US facility within 24 hours.",
                         tags: ["Domestic US Synthesis", "Express Transit"],
                         ctaLabel: "Shop Compounds",
                         ctaHref: "/shop",
@@ -1758,7 +1687,7 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
             <div className="animate-marquee flex items-center">
               {[...Array(3)].map((_, i) => (
                 <span key={i} className="text-6xl sm:text-7xl md:text-8xl font-normal uppercase text-[#B9A6F2] tracking-[0.01em] mx-4">
-                  PRECISION VIALS ⊕ / METERED NASAL SPRAYS ⊕ / SYNERGISTIC BLENDS ⊕ / PURITY VERIFIED ⊕ /
+                  PRECISION VIALS ⊕ / SYNERGISTIC BLENDS ⊕ / PURITY VERIFIED ⊕ /
                 </span>
               ))}
             </div>
@@ -1788,13 +1717,6 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
                       imageSrc={card.image}
                       altText={card.title}
                       videoSrc={card.video}
-                      badge={card.badge}
-                      priority={idx === 0}
-                    />
-                  ) : card.isHangingAnimated ? (
-                    <HangingSpraysVisual
-                      imageSrc={card.image}
-                      altText={card.title}
                       badge={card.badge}
                       priority={idx === 0}
                     />
@@ -1945,12 +1867,6 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
                   <span className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center text-[#0F0F11] text-xs shadow-xs hover:border-black transition-colors cursor-pointer">
                     <Play className="w-3 h-3 fill-[#0F0F11]" />
                   </span>
-                  <Link
-                    href="/contact-us"
-                    className="px-6 py-2 rounded-full border border-[#0F0F11] text-xs font-semibold uppercase tracking-wider text-[#0F0F11] hover:bg-[#0F0F11] hover:text-white transition-colors shadow-sm"
-                  >
-                    MAKE AN APPOINTMENT
-                  </Link>
                 </div>
 
                 <div className="mb-6">
@@ -2119,8 +2035,8 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
 
                     <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-end mt-4 pt-3 border-t border-gray-200/60">
                       <div className="sm:col-span-5 flex items-baseline">
-                        <span ref={labPurityRef} className="text-4xl sm:text-5xl font-light text-[#0F0F11]">
-                          95.5
+                        <span className="text-4xl sm:text-5xl font-light text-[#0F0F11]">
+                          99.8
                         </span>
                         <span className="text-xs font-semibold text-purple-600 ml-1.5">% Purity</span>
                       </div>

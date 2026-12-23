@@ -47,7 +47,7 @@ const TRUST_PILLARS = [
   {
     icon: Truck,
     title: "US Lab Direct",
-    desc: "Same-day temperature-regulated dispatch",
+    desc: "Temperature-regulated dispatch within 24 hours",
   },
 ];
 
@@ -196,7 +196,7 @@ function ShopClientInner({
             <div className="absolute top-3.5 inset-x-3.5 sm:top-5 sm:inset-x-5 flex items-center justify-between gap-3 pointer-events-none z-10">
               <span className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-white/90 backdrop-blur-md text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-[#071739] shadow-2xs border border-white/60">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#031B4E] animate-pulse" />
-                Amino Based Research Archive • 98 Master Compounds
+                Amino Based Research Archive • {activeProducts.length} Compounds
               </span>
 
               <div className="hidden sm:flex items-center gap-2">
