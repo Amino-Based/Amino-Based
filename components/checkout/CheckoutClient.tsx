@@ -400,12 +400,12 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
 
         <form
           onSubmit={onContinueToPayment}
-          className="grid grid-cols-1 lg:grid-cols-[1fr_420px] xl:grid-cols-[1fr_460px] gap-10 lg:gap-14 items-start"
+          className="flex flex-col gap-10 lg:grid lg:grid-cols-[1fr_420px] xl:grid-cols-[1fr_460px] lg:gap-x-14 lg:gap-y-10 lg:items-start"
         >
           {/* ========================================================================= */}
           {/* LEFT COLUMN: INFORMATION, DELIVERY & PAYMENT                              */}
           {/* ========================================================================= */}
-          <div className="flex flex-col gap-10 sm:gap-12">
+          <div className="flex flex-col gap-10 sm:gap-12 lg:col-start-1 lg:row-start-1">
             {/* 1. INFORMATION SECTION */}
             <section>
               <div className="flex items-baseline justify-between border-b border-neutral-200 pb-3 mb-6">
@@ -759,72 +759,19 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                 })}
               </div>
 
-              {/* Research agreement checkbox */}
-              <div className="mb-6">
-                <label className="flex items-start gap-2.5 text-xs text-neutral-600 cursor-pointer select-none">
-                  <input
-                    type="checkbox"
-                    {...register("researchAgreement")}
-                    className="w-4 h-4 mt-0.5 rounded border-neutral-300 text-neutral-900 accent-neutral-900"
-                  />
-                  <span>
-                    I confirm that all items are ordered strictly for laboratory in-vitro research use only (RUO) and agree to data processing policies.
-                  </span>
-                </label>
-                {errors.researchAgreement && (
-                  <p className="text-xs text-red-600 mt-1">{errors.researchAgreement.message}</p>
-                )}
-              </div>
-
-              {/* Validation errors summary near the button */}
-              {Object.keys(errors).length > 0 && (
-                <div className="text-xs font-semibold text-red-700 bg-red-50 border border-red-200 p-3 mb-4 rounded-md">
-                  Please complete the required details above before placing your order.
-                </div>
-              )}
-
-              {submitError && (
-                <div className="text-xs text-red-600 bg-red-50 border border-red-200 p-3 mb-6">
-                  {submitError}
-                </div>
-              )}
-
-              {/* PAY AND PLACE ORDER BUTTON — full-width primary CTA.
-                  Height is set with h-14, NOT py-4.5: this project is on Tailwind v3, whose
-                  spacing scale has no 4.5 step, so `py-4.5` compiled to nothing at all and the
-                  button rendered as a flat bar with zero vertical padding. Same reason
-                  `active:scale-98` is written as `active:scale-[0.98]` — v3 has no 98 step. */}
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="group flex w-full h-14 items-center justify-center gap-3 rounded-lg bg-[#121214] px-6 text-xs font-bold uppercase tracking-[0.2em] text-white shadow-md transition-all hover:bg-black hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-[#121214] disabled:active:scale-100 sm:text-sm"
-              >
-                {isSubmitting && (
-                  <svg
-                    className="h-4 w-4 shrink-0 animate-spin"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                    <path className="opacity-90" fill="currentColor" d="M4 12a8 8 0 0 1 8-8v4a4 4 0 0 0-4 4H4z" />
-                  </svg>
-                )}
-                <span>
-                  {isSubmitting
-                    ? "Processing order…"
-                    : paymentMethod === "stripe"
-                    ? "Continue to payment"
-                    : "Pay and place order"}
-                </span>
-              </button>
             </section>
           </div>
 
           {/* ========================================================================= */}
           {/* RIGHT COLUMN: SHOPPING BAG (3) & ORDER SUMMARY                             */}
           {/* ========================================================================= */}
-          <div className="lg:sticky lg:top-28">
+          {/* order-first moves the bag and the total to the TOP on mobile, above the whole
+              checkout form. Stacked, the sidebar otherwise landed at the very bottom, so the
+              customer filled in every field and reached the pay button without ever having
+              seen what they were buying or what it cost. order-* only applies to the mobile
+              flex layout; on lg the explicit col/row placement takes over and the sidebar is
+              back on the right, unchanged. */}
+          <div className="order-first lg:order-none lg:col-start-2 lg:row-start-1 lg:sticky lg:top-28">
             <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 pb-3 border-b border-neutral-200 mb-4">
               Shopping Bag ({itemCount})
             </h2>
@@ -948,6 +895,72 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
               <span>•</span>
               <span>Cold-Chain Transit</span>
             </div>
+          </div>
+
+          {/* CONFIRM & PAY — a direct child of the form so it can be placed independently.
+              On mobile it falls last in the DOM, i.e. after the bag and the total, which is
+              the point: the customer sees what they owe before the button to pay it. On
+              desktop lg:row-start-2 puts it back under the left column, as before. */}
+          <div className="lg:col-start-1 lg:row-start-2">
+            {/* Research agreement checkbox */}
+            <div className="mb-6">
+              <label className="flex items-start gap-2.5 text-xs text-neutral-600 cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  {...register("researchAgreement")}
+                  className="w-4 h-4 mt-0.5 rounded border-neutral-300 text-neutral-900 accent-neutral-900"
+                />
+                <span>
+                  I confirm that all items are ordered strictly for laboratory in-vitro research use only (RUO) and agree to data processing policies.
+                </span>
+              </label>
+              {errors.researchAgreement && (
+                <p className="text-xs text-red-600 mt-1">{errors.researchAgreement.message}</p>
+              )}
+            </div>
+
+            {/* Validation errors summary near the button */}
+            {Object.keys(errors).length > 0 && (
+              <div className="text-xs font-semibold text-red-700 bg-red-50 border border-red-200 p-3 mb-4 rounded-md">
+                Please complete the required details above before placing your order.
+              </div>
+            )}
+
+            {submitError && (
+              <div className="text-xs text-red-600 bg-red-50 border border-red-200 p-3 mb-6">
+                {submitError}
+              </div>
+            )}
+
+            {/* PAY AND PLACE ORDER BUTTON — full-width primary CTA.
+                Height is set with h-14, NOT py-4.5: this project is on Tailwind v3, whose
+                spacing scale has no 4.5 step, so `py-4.5` compiled to nothing at all and the
+                button rendered as a flat bar with zero vertical padding. Same reason
+                `active:scale-98` is written as `active:scale-[0.98]` — v3 has no 98 step. */}
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="group flex w-full h-14 items-center justify-center gap-3 rounded-lg bg-[#121214] px-6 text-xs font-bold uppercase tracking-[0.2em] text-white shadow-md transition-all hover:bg-black hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-[#121214] disabled:active:scale-100 sm:text-sm"
+            >
+              {isSubmitting && (
+                <svg
+                  className="h-4 w-4 shrink-0 animate-spin"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                  <path className="opacity-90" fill="currentColor" d="M4 12a8 8 0 0 1 8-8v4a4 4 0 0 0-4 4H4z" />
+                </svg>
+              )}
+              <span>
+                {isSubmitting
+                  ? "Processing order…"
+                  : paymentMethod === "stripe"
+                  ? "Continue to payment"
+                  : "Pay and place order"}
+              </span>
+            </button>
           </div>
         </form>
       </div>
