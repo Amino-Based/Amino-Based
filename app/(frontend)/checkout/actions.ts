@@ -456,11 +456,25 @@ async function createPayloadOrderImpl(
 
   const isGuest = !input.userId;
 
+  // users.id is an integer, but NextAuth hands the session id over as a string: authOptions'
+  // session callback does `session.user.id = token.payloadUserId as string`. Passing "8" where
+  // Payload wants 8 fails relationship validation with "The following field is invalid:
+  // Customer > Owner", which blocked every signed-in checkout -- unnoticed only because every
+  // order placed so far has been a guest order, where `owner` is never set at all.
+  //
+  // Same coercion authOptions already applies in its jwt callback. Non-numeric ids are passed
+  // through untouched so this keeps working if the collection ever moves to UUIDs.
+  const ownerId = isGuest
+    ? undefined
+    : isNaN(Number(input.userId))
+      ? input.userId
+      : Number(input.userId);
+
   const order: any = await payload.create({
     collection: "orders",
     data: {
       orderNumber,
-      owner: isGuest ? undefined : input.userId,
+      owner: ownerId,
       guestEmail: isGuest ? input.guestEmail || undefined : undefined,
       customerFirstName: input.customerFirstName,
       customerLastName: input.customerLastName,
