@@ -74,7 +74,7 @@ export default function CartDrawer() {
         </div>
 
         {/* Frosted Header */}
-        <div className="relative z-10 flex items-center justify-between px-6 py-4.5 border-b border-white/15 bg-black/55 backdrop-blur-md">
+        <div className="relative z-10 flex items-center justify-between px-6 py-[1.125rem] border-b border-white/15 bg-black/55 backdrop-blur-md">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-full bg-white/15 border border-white/25 flex items-center justify-center text-cyan-300 shadow-xs">
               <ShoppingBag className="w-4 h-4" />
@@ -256,7 +256,7 @@ export default function CartDrawer() {
             <Link
               href="/checkout"
               onClick={closeCart}
-              className="w-full h-13 rounded-full bg-white hover:bg-neutral-100 text-[#071739] font-bold text-sm uppercase tracking-wider transition-all shadow-[0_8px_24px_rgba(255,255,255,0.2)] hover:shadow-[0_12px_32px_rgba(255,255,255,0.35)] flex items-center justify-center gap-2 active:scale-98"
+              className="w-full h-[3.25rem] rounded-full bg-white hover:bg-neutral-100 text-[#071739] font-bold text-sm uppercase tracking-wider transition-all shadow-[0_8px_24px_rgba(255,255,255,0.2)] hover:shadow-[0_12px_32px_rgba(255,255,255,0.35)] flex items-center justify-center gap-2 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
             >
               <span>Proceed to Checkout</span>
               <ArrowRight className="w-4 h-4" />
@@ -272,7 +272,7 @@ export default function CartDrawer() {
                 <ShieldCheck className="w-3 h-3 text-cyan-300" /> RUO Verified
               </span>
               <span>•</span>
-              <span>Same-Day US Dispatch</span>
+              <span>24-Hour US Dispatch</span>
             </div>
           </div>
         )}

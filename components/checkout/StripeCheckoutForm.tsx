@@ -97,12 +97,20 @@ export default function StripeCheckoutForm({ amount, orderInput, onOrderPlaced }
         </div>
       )}
 
+      {/* Kept visually identical to the checkout CTA. See the note there: h-14 and
+          scale-[0.98] replace py-4.5 / scale-98, which Tailwind v3 does not generate. */}
       <button
         type="submit"
         disabled={!stripe || !elements || isProcessing}
-        className="w-full py-4.5 bg-[#121214] hover:bg-black disabled:opacity-50 text-white text-xs sm:text-sm font-bold uppercase tracking-[0.2em] transition-all shadow-md active:scale-98 cursor-pointer"
+        className="flex w-full h-14 items-center justify-center gap-3 rounded-lg bg-[#121214] px-6 text-xs font-bold uppercase tracking-[0.2em] text-white shadow-md transition-all hover:bg-black hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-[#121214] disabled:active:scale-100 sm:text-sm"
       >
-        {isProcessing ? "PROCESSING PAYMENT…" : `PAY AND PLACE ORDER — $${amount.toFixed(2)}`}
+        {isProcessing && (
+          <svg className="h-4 w-4 shrink-0 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+            <path className="opacity-90" fill="currentColor" d="M4 12a8 8 0 0 1 8-8v4a4 4 0 0 0-4 4H4z" />
+          </svg>
+        )}
+        <span>{isProcessing ? "Processing payment…" : `Pay and place order — $${amount.toFixed(2)}`}</span>
       </button>
     </form>
   );
