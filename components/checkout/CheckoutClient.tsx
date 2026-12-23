@@ -84,10 +84,18 @@ const checkoutSchema = z
 
 type CheckoutFormValues = z.infer<typeof checkoutSchema>;
 
+/**
+ * What the customer may choose. Zelle only.
+ *
+ * Venmo and Cash App were removed because neither has a payment destination configured in
+ * MANUAL_PAYMENT_INFO — no handle and no QR — so an order placed on either told the customer to
+ * pay without ever saying who to pay.
+ *
+ * This list is cosmetic. The real gate is CUSTOMER_SELECTABLE_PAYMENT_METHODS in
+ * lib/payments/paymentMethods.ts, which the server enforces; adding an entry here alone does nothing.
+ */
 const PAYMENT_METHODS: Array<{ value: PaymentMethodOption; label: string; description: string }> = [
   { value: "zelle", label: "Zelle", description: "Direct payment with instant confirmation" },
-  { value: "venmo", label: "Venmo", description: "Quick mobile transfer to laboratory dispatch" },
-  { value: "cashapp", label: "Cash App", description: "Secure $Cashtag transfer" },
 ];
 
 export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () => void }) {
@@ -781,17 +789,34 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                 </div>
               )}
 
-              {/* PAY AND PLACE ORDER BUTTON — Full Width Clean Black (Matches Linoge reference) */}
+              {/* PAY AND PLACE ORDER BUTTON — full-width primary CTA.
+                  Height is set with h-14, NOT py-4.5: this project is on Tailwind v3, whose
+                  spacing scale has no 4.5 step, so `py-4.5` compiled to nothing at all and the
+                  button rendered as a flat bar with zero vertical padding. Same reason
+                  `active:scale-98` is written as `active:scale-[0.98]` — v3 has no 98 step. */}
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-4.5 bg-[#121214] hover:bg-black disabled:opacity-50 text-white text-xs sm:text-sm font-bold uppercase tracking-[0.2em] transition-all shadow-md active:scale-98 cursor-pointer"
+                className="group flex w-full h-14 items-center justify-center gap-3 rounded-lg bg-[#121214] px-6 text-xs font-bold uppercase tracking-[0.2em] text-white shadow-md transition-all hover:bg-black hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-[#121214] disabled:active:scale-100 sm:text-sm"
               >
-                {isSubmitting
-                  ? "PROCESSING ORDER…"
-                  : paymentMethod === "stripe"
-                  ? "CONTINUE TO PAYMENT"
-                  : "PAY AND PLACE ORDER"}
+                {isSubmitting && (
+                  <svg
+                    className="h-4 w-4 shrink-0 animate-spin"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                    <path className="opacity-90" fill="currentColor" d="M4 12a8 8 0 0 1 8-8v4a4 4 0 0 0-4 4H4z" />
+                  </svg>
+                )}
+                <span>
+                  {isSubmitting
+                    ? "Processing order…"
+                    : paymentMethod === "stripe"
+                    ? "Continue to payment"
+                    : "Pay and place order"}
+                </span>
               </button>
             </section>
           </div>

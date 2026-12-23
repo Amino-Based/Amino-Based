@@ -10,6 +10,14 @@ import { reserveStock, releaseStock, type StockLine } from "@/lib/orders/invento
 import { pushOrderToShipstationAfterCommit } from "@/lib/orders/lifecycle";
 import { reserveCouponUsage, releaseCouponUsage } from "@/lib/orders/coupons";
 import { getEffectivePrice } from "@/lib/types/shop";
+import {
+  isCustomerSelectablePaymentMethod,
+  type PaymentMethodOption,
+} from "@/lib/payments/paymentMethods";
+
+// Re-exported for callers that already import the type from this module. Types are erased,
+// so this is not a runtime export and does not break the "use server" async-only rule.
+export type { PaymentMethodOption };
 import { cookies } from "next/headers";
 
 import { signOrderAccessToken } from "@/lib/orders/orderAccessToken";
@@ -59,15 +67,6 @@ export type CheckoutItemInput = {
   priceSnapshot: number;
   productSnapshot?: unknown;
 };
-
-export type PaymentMethodOption =
-  | "stripe"
-  | "zelle"
-  | "venmo"
-  | "cashapp"
-  | "amex"
-  | "circoflows"
-  | "stripe_link";
 
 export type CreateOrderInput = {
   items: CheckoutItemInput[];
@@ -304,6 +303,12 @@ export async function createPayloadOrder(
 async function createPayloadOrderImpl(
   input: CreateOrderInput
 ): Promise<CreateOrderResult> {
+  // Checked before anything is reserved, so a rejected method leaves no order, no held stock
+  // and no coupon usage behind.
+  if (!isCustomerSelectablePaymentMethod(input.paymentMethod)) {
+    throw new Error("That payment method is not available. Please choose Zelle.");
+  }
+
   const payload = await getPayload({ config });
 
   // Never trust item prices from the client — the cart is plain localStorage state and

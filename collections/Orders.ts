@@ -159,11 +159,16 @@ export const Orders: CollectionConfig = {
       name: 'paymentMethod',
       type: 'select',
       defaultValue: 'stripe',
+      // Venmo and Cash App are deliberately absent: neither has a payment destination configured
+      // in MANUAL_PAYMENT_INFO (no handle, no QR), so neither can be collected on. They are also
+      // gone from the public checkout, where CUSTOMER_SELECTABLE_PAYMENT_METHODS now allows Zelle
+      // alone. The remaining non-Zelle options stay for orders taken off-site by staff.
+      //
+      // The underlying column is untouched, so an older order stored as 'venmo' or 'cashapp'
+      // keeps its value and is still reportable — it just shows blank in this dropdown.
       options: [
         { label: 'Card (Stripe)', value: 'stripe' },
         { label: 'Zelle', value: 'zelle' },
-        { label: 'Venmo', value: 'venmo' },
-        { label: 'Cash App', value: 'cashapp' },
         { label: 'American Express', value: 'amex' },
         { label: 'Card (CircoFlows)', value: 'circoflows' },
         { label: 'Stripe (Payment Link)', value: 'stripe_link' },
@@ -171,7 +176,7 @@ export const Orders: CollectionConfig = {
       admin: {
         position: 'sidebar',
         description:
-          'Zelle / Venmo / Cash App / Amex / payment-link orders stay unpaid until you confirm the money arrived.',
+          'Zelle / Amex / payment-link orders stay unpaid until you confirm the money arrived.',
       },
     },
     {

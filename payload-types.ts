@@ -196,9 +196,9 @@ export interface Order {
    */
   fulfillmentStatus: 'unfulfilled' | 'partial' | 'fulfilled';
   /**
-   * Zelle / Venmo / Cash App / Amex / payment-link orders stay unpaid until you confirm the money arrived.
+   * Zelle / Amex / payment-link orders stay unpaid until you confirm the money arrived.
    */
-  paymentMethod?: ('stripe' | 'zelle' | 'venmo' | 'cashapp' | 'amex' | 'circoflows' | 'stripe_link') | null;
+  paymentMethod?: ('stripe' | 'zelle' | 'amex' | 'circoflows' | 'stripe_link') | null;
   subtotal?: number | null;
   discountTotal?: number | null;
   /**
