@@ -101,22 +101,22 @@ export async function handleOrderLifecycle(args: {
   const { doc, previousDoc, operation, payload } = args;
   if (operation !== "update" || !previousDoc) return;
 
-  if (previousDoc.paymentStatus !== "captured" && doc.paymentStatus === "captured") {
-    await finalizeOrder(payload, doc);
-
-    // The ShipStation push is NOT done here, deliberately.
-    //
-    // afterChange runs inside Payload's transaction. Awaiting a 1-3s HTTP call there holds the
-    // transaction open long enough for the Supabase pooler to cancel the statement, which fails
-    // the whole update: in testing this threw `ProcessInterrupts`, left the order unpaid and
-    // stopped finalizeOrder from completing. Since "Mark as paid" is currently the only way an
-    // order is confirmed, that would have broken every order.
-    //
-    // The push is instead triggered by the callers, after their update has committed — see
-    // `pushOrderToShipstationAfterCommit`. Anything that slips through (an admin editing
-    // paymentStatus directly) is caught by the 30-minute sync job, because the order is already
-    // stamped 'pending'.
-  }
+  // Nothing is done here on payment capture, deliberately.
+  //
+  // afterChange runs inside Payload's transaction, which already holds a lock on this order's
+  // row. Anything that touches that row on a different connection — which is what
+  // `payload.db.drizzle` is — waits for a lock its own caller is holding, until Postgres
+  // cancels the statement (57014). That is not a theory: `finalizeOrder` used to run here and
+  // had NEVER succeeded on a single order. Four captured orders, zero finalized, zero affiliate
+  // conversions ever created.
+  //
+  // Both side effects therefore run after the caller's update has committed:
+  //   · finalizeOrder          -> finalizeOrderAfterCommit
+  //   · the ShipStation push   -> pushOrderToShipstationAfterCommit
+  //
+  // Both are called from the three paths that mark an order paid. An order that somehow misses
+  // them (an admin editing paymentStatus by hand) is still picked up by the 30-minute sync job,
+  // because checkout already stamped it 'pending'.
 
   const wasReversed = previousDoc.status === "cancelled" || previousDoc.status === "refunded";
   if (!wasReversed && (doc.status === "cancelled" || doc.status === "refunded")) {
@@ -148,15 +148,40 @@ export async function handleOrderLifecycle(args: {
 }
 
 /**
- * Push an order to ShipStation once its payment update has COMMITTED.
+ * Everything that must happen once an order's payment update has COMMITTED.
  *
- * Call this from the payment paths, never from inside a hook. It swallows everything: a
- * ShipStation outage must not turn a successful payment into a failed request.
+ * Call this from the payment paths, never from inside a hook — see the note in
+ * handleOrderLifecycle for why running either of these inside the transaction deadlocks.
+ *
+ * `finalizeOrder` runs first and is still exactly-once: its atomic `is_finalized` claim decides
+ * that, so calling this twice for the same order attributes one conversion, not two.
+ *
+ * Everything is swallowed. A ShipStation outage, or a failure to attribute a commission, must
+ * not turn a successful payment into a failed request.
  */
 export async function pushOrderToShipstationAfterCommit(
   payload: Payload,
   orderId: string | number
 ): Promise<void> {
+  try {
+    const order = await payload
+      .findByID({
+        collection: "orders",
+        id: (isNaN(Number(orderId)) ? orderId : Number(orderId)) as never,
+        depth: 0,
+        overrideAccess: true,
+      })
+      .catch(() => null);
+
+    if (order && (order as { paymentStatus?: string }).paymentStatus === "captured") {
+      await finalizeOrder(payload, order).catch((err) =>
+        console.error(`finalizeOrder failed after commit for order ${orderId}:`, err)
+      );
+    }
+  } catch (err) {
+    console.error(`finalizeOrder lookup failed after commit for order ${orderId}:`, err);
+  }
+
   try {
     await pushOrderToShipstation(payload, orderId);
   } catch (err) {
