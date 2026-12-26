@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -95,11 +95,13 @@ type CheckoutFormValues = z.infer<typeof checkoutSchema>;
  * lib/payments/paymentMethods.ts, which the server enforces; adding an entry here alone does nothing.
  */
 const PAYMENT_METHODS: Array<{ value: PaymentMethodOption; label: string; description: string }> = [
-  { value: "zelle", label: "Zelle", description: "Direct payment with instant confirmation" },
+  { value: "zelle", label: "Zelle", description: "Your bank will not be charged here. Next, copy the Zelle tag and pay in your banking app." },
 ];
 
 export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () => void }) {
   const router = useRouter();
+  const creating = useRef(false);
+  const [receipt, setReceipt] = useState("");
   const { data: session } = useSession();
   const items = useCartStore((s) => s.items);
   const subtotal = useCartSubtotal();
@@ -285,6 +287,8 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
   }
 
   async function handlePlaceManualOrder(formData: CheckoutFormValues) {
+    if (creating.current) return;
+    creating.current = true;
     setIsSubmitting(true);
     setSubmitError(null);
     try {
@@ -292,15 +296,19 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
       const result = await createPayloadOrder({ ...orderInput, paymentMethod });
       if (!result.ok) {
         setSubmitError(result.message);
+        creating.current = false;
         setIsSubmitting(false);
         return;
       }
+      const path = "/order-confirmation/" + encodeURIComponent(result.orderId);
+      setReceipt(path);
       onOrderPlaced?.();
       useCartStore.getState().clear();
-      router.push(`/order-confirmation/${result.orderId}`);
+      router.replace(path);
     } catch (err) {
       console.error("Failed to place order:", err);
-      setSubmitError("Something went wrong while placing your order. Please try again.");
+      creating.current = false;
+      setSubmitError("Check your email for an order before trying again. If you have an order number, use View Order Status or contact support@aminobased.com.");
       setIsSubmitting(false);
     }
   }
@@ -336,6 +344,16 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
       }
     }
   );
+
+  if (receipt) {
+    return (
+      <main role="status" className="mx-auto min-h-screen max-w-md px-5 pt-36 text-center">
+        <h1 className="text-2xl font-semibold">Order saved</h1>
+        <p className="my-4">Opening your payment details. Please don’t place another order.</p>
+        <a href={receipt} className="block rounded-xl bg-black p-4 text-white">View order &amp; Zelle details</a>
+      </main>
+    );
+  }
 
   // Stripe Payment Step
   if (step === "payment" && paymentMethod === "stripe" && pendingOrderInput) {
@@ -958,7 +976,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                   ? "Processing order…"
                   : paymentMethod === "stripe"
                   ? "Continue to payment"
-                  : "Pay and place order"}
+                  : "Place order & view Zelle details"}
               </span>
             </button>
           </div>
