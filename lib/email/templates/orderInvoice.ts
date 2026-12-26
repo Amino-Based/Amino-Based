@@ -84,6 +84,14 @@ function paymentInstructionsHtml(order: OrderLike, orderNumber: string): string 
   const method = order.paymentMethod ?? "";
   const manual = getManualPaymentInfo(method);
 
+  if (method === "zelle" && manual) {
+    const details = manual.recipient
+      ? `Open Zelle in your banking app and search for this Zelle tag: <strong>${escapeHtml(manual.recipient)}</strong>.<br>If your bank cannot find the tag, contact support@aminobased.com. Verify the name before sending <strong>${money(order.total)}</strong>. Use <strong>#${escapeHtml(orderNumber)}</strong> as the memo.`
+      : "Contact support@aminobased.com before sending payment. Payment details are being verified.";
+    return `<div style="padding:20px;background:#f7f7f7;border-radius:12px;overflow-wrap:anywhere">
+      <h3>Payment pending</h3><p>${details}</p>
+      <p>Already paid? Do not pay again. We’ll email you after verification.</p></div>`;
+  }
   if (manual) {
     const t = MANUAL_METHOD_TINTS[method];
     return `
