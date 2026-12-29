@@ -1,3 +1,4 @@
+import ZelleSteps from "@/components/checkout/ZelleSteps";
 import React from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -117,7 +118,8 @@ export default async function OrderConfirmationPage({
 
   const items: any[] = Array.isArray(order.items) ? order.items : [];
   const shippingAddress = order.shippingAddress;
-  const isPendingManualPayment =
+  const closed = order.status === "cancelled" || order.status === "refunded";
+  const isPendingManualPayment = !closed &&
     MANUAL_PAYMENT_METHODS.has(order.paymentMethod) && order.paymentStatus === "unpaid";
 
   const paymentInfo = isPendingManualPayment ? getManualPaymentInfo(order.paymentMethod) : null;
@@ -137,26 +139,26 @@ export default async function OrderConfirmationPage({
           items={[
             { label: "Home", href: "/" },
             { label: "Orders", href: "/account/orders" },
-            { label: `Confirmation #${order.orderNumber || order.id}` },
+            { label: `Order #${order.orderNumber || order.id}` },
           ]}
           className="self-start"
         />
 
         <div className="flex flex-col items-center text-center gap-4">
-          <div className="w-16 h-16 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center">
-            <CheckCircle2 className="w-8 h-8 text-emerald-500" />
-          </div>
+          {isPendingManualPayment ? <Clock className="h-8 w-8 text-amber-700" /> :
+            !closed && order.paymentStatus === "captured" && <CheckCircle2 className="h-8 w-8 text-emerald-600" />}
           <h1 className="text-2xl md:text-4xl font-inter uppercase font-bold tracking-wider text-gray-900">
-            Order Confirmed
+            {closed ? "Order " + order.status : isPendingManualPayment ? "Order saved" : order.paymentStatus === "captured" ? "Payment received" : "Order details"}
           </h1>
           <p className="text-sm text-gray-500">
             Order{" "}
-            <span className="text-gray-900 font-medium">#{order.orderNumber || order.id}</span> has
-            been received.
+            <span className="text-gray-900 font-medium">#{order.orderNumber || order.id}</span>
           </p>
         </div>
 
-        {isPendingManualPayment && (
+        {isPendingManualPayment && order.paymentMethod === "zelle" ? (
+          <ZelleSteps recipient={paymentInfo?.recipient || ""} amount={Number(order.total).toFixed(2)} reference={"#" + (order.orderNumber || order.id)} />
+        ) : isPendingManualPayment && (
           <div className="bg-amber-50 border border-amber-200 rounded-2xl p-6 flex items-start gap-4">
             <Clock className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
             <div>
@@ -164,8 +166,6 @@ export default async function OrderConfirmationPage({
                 Payment Pending Confirmation
               </h2>
               <p className="text-xs text-amber-700 mt-2 leading-relaxed">
-                {order.paymentMethod === "zelle" &&
-                  "We've reserved your order. Please complete your Zelle payment for the total amount below and our team will confirm receipt shortly."}
                 {order.paymentMethod === "venmo" &&
                   "We've reserved your order. Please complete your Venmo payment for the total amount below and our team will confirm receipt shortly."}
                 {order.paymentMethod === "cashapp" &&
